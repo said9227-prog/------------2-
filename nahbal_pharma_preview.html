@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نهبل فارما — NAHBAL PHARMA (معاينة تفاعلية)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       NAHBAL PHARMA DESIGN TOKENS (LIGHT DEFAULT)
+       ========================================= */
+    :root {
+      --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      --app-font-scale: 1;
+
+      /* Light Color Scheme */
+      --primary: #006B5E;
+      --on-primary: #FFFFFF;
+      --primary-container: #A7F2E2;
+      --on-primary-container: #00201B;
+
+      --secondary: #2B5B6C;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #CDE7F0;
+      --on-secondary-container: #0A2A36;
+
+      --tertiary: #9A5B00;
+      --tertiary-container: #FFE4BE;
+      --on-tertiary-container: #311A00;
+
+      --error: #B3261E;
+      --error-container: #FDECEB;
+      --on-error-container: #410E0B;
+
+      --bg: #F4F7F6;
+      --surface: #FFFFFF;
+      --surface-variant: #E7EFED;
+      --on-surface: #141D1B;
+      --on-surface-variant: #40504C;
+      --outline: #BECBC7;
+      --outline-variant: #DAE4E1;
+
+      /* Semantic Expiry Status */
+      --valid-text: #0E7A56;
+      --valid-bg: #E3F5EE;
+      --early-text: #9A5B00;
+      --early-bg: #FFF3DC;
+      --important-text: #C24E08;
+      --important-bg: #FFEAE0;
+      --urgent-text: #B3261E;
+      --urgent-bg: #FDECEB;
+      --expired-text: #7D1119;
+      --expired-bg: #F8DCE0;
+
+      /* Shell backdrop */
+      --outer-bg: #DDE5E3;
+      --shadow-sm: 0 2px 8px rgba(0, 32, 27, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 32, 27, 0.12);
+      --shadow-lg: 0 18px 48px rgba(0, 32, 27, 0.22);
+    }
+
+    body.dark {
+      --primary: #5BD8C5;
+      --on-primary: #003730;
+      --primary-container: #005046;
+      --on-primary-container: #A7F2E2;
+
+      --secondary: #8EC5D6;
+      --on-secondary: #003645;
+      --secondary-container: #164352;
+      --on-secondary-container: #CDE7F0;
+
+      --tertiary: #FFC168;
+      --tertiary-container: #704000;
+      --on-tertiary-container: #FFE4BE;
+
+      --error: #F2B8B5;
+      --error-container: #8C1D18;
+      --on-error-container: #F9DEDC;
+
+      --bg: #0E1514;
+      --surface: #151E1C;
+      --surface-variant: #212E2B;
+      --on-surface: #DDE5E3;
+      --on-surface-variant: #B3C3BF;
+      --outline: #6B7D78;
+      --outline-variant: #2F3E3A;
+
+      --valid-text: #73E2B6;
+      --valid-bg: #0B3527;
+      --early-text: #FFCA73;
+      --early-bg: #3D2700;
+      --important-text: #FFAC7A;
+      --important-bg: #451C03;
+      --urgent-text: #FF9E97;
+      --urgent-bg: #471210;
+      --expired-text: #FF8F9B;
+      --expired-bg: #4A0A12;
+
+      --outer-bg: #070B0A;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-body);
+      background: var(--outer-bg);
+      color: var(--on-surface);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Desktop presentation frame */
+    .stage {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 24px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: min(860px, calc(100vh - 36px));
+      background: var(--bg);
+      border-radius: 34px;
+      border: 8px solid #1E2725;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background 0.25s ease, max-width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+    }
+
+    body.dark .phone-frame {
+      border-color: #2A3532;
+    }
+
+    .stage.fullscreen {
+      padding: 0;
+    }
+
+    .stage.fullscreen .phone-frame {
+      max-width: 100%;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+    }
+
+    .stage.fullscreen .side-hint {
+      display: none;
+    }
+
+    /* Side info panel on wide screens */
+    .side-hint {
+      display: none;
+      max-width: 300px;
+      color: var(--on-surface);
+      padding: 16px;
+    }
+    @media (min-width: 860px) {
+      .side-hint { display: flex; flex-direction: column; gap: 12px; }
+    }
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .side-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      color: var(--primary);
+      font-size: 16px;
+    }
+    .side-card p, .side-card li {
+      margin: 0;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+    .side-card ul { padding-right: 18px; margin: 6px 0 0; }
+    .side-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .side-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Mobile natural full-bleed */
+    @media (max-width: 520px) {
+      .stage { padding: 0; }
+      .phone-frame {
+        max-width: 100%;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+      }
+    }
+
+    /* Simulated Android status bar */
+    .status-bar {
+      height: 28px;
+      padding: 0 18px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    /* Scaled app typography container */
+    .app-viewport {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+      font-size: calc(14px * var(--app-font-scale));
+    }
+
+    /* Typography helpers */
+    .t-title-lg { font-family: var(--font-display); font-size: calc(18px * var(--app-font-scale)); font-weight: 700; line-height: 1.35; }
+    .t-title-md { font-family: var(--font-display); font-size: calc(15.5px * var(--app-font-scale)); font-weight: 700; line-height: 1.35; }
+    .t-title-sm { font-family: var(--font-display); font-size: calc(13.5px * var(--app-font-scale)); font-weight: 700; line-height: 1.35; }
+    .t-body-md { font-size: calc(13px * var(--app-font-scale)); line-height: 1.5; }
+    .t-body-sm { font-size: calc(11.8px * var(--app-font-scale)); line-height: 1.45; }
+    .t-label { font-size: calc(11px * var(--app-font-scale)); line-height: 1.35; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    /* Top App Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 10px 14px 10px;
+      flex-shrink: 0;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-variant); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .icon-btn.primary { color: var(--primary); }
+    .icon-btn.danger { color: var(--error); }
+    .icon-btn.theme-dark { color: var(--tertiary); }
+
+    .badge-dot {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--error);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Filter & Search strip */
+    .search-strip {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .supplier-chip {
+      height: 42px;
+      min-width: 118px;
+      max-width: 142px;
+      padding: 0 9px;
+      border-radius: 12px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: calc(11.5px * var(--app-font-scale));
+      flex-shrink: 0;
+    }
+    .supplier-chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .supplier-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: right;
+    }
+    .search-box {
+      flex: 1;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-variant);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 6px;
+      min-width: 0;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: calc(12.2px * var(--app-font-scale));
+      outline: none;
+      min-width: 0;
+    }
+    .search-box input::placeholder { color: var(--on-surface-variant); }
+
+    /* Scrollable Screen Body */
+    .screen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .screen-body.no-fab { padding-bottom: 22px; }
+    .screen-body::-webkit-scrollbar { width: 4px; }
+    .screen-body::-webkit-scrollbar-thumb { background: var(--outline); border-radius: 99px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 16px;
+      padding: 12px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .card.clickable { cursor: pointer; }
+    .card.clickable:active { transform: scale(0.99); }
+
+    /* Product Card */
+    .prod-top {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+    .prod-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      background: var(--surface-variant);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border: 1px solid var(--outline-variant);
+      position: relative;
+    }
+    .prod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .zoom-hint-badge {
+      position: absolute;
+      bottom: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-hint-badge svg { width: 12px; height: 12px; }
+
+    .prod-meta { flex: 1; min-width: 0; }
+    .prod-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .prod-name-ar {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      color: var(--on-surface);
+    }
+    .prod-name-en {
+      color: var(--on-surface-variant);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: calc(10.5px * var(--app-font-scale));
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .pill-primary { background: color-mix(in srgb, var(--primary-container) 75%, transparent); color: var(--on-primary-container); }
+    .pill-secondary { background: color-mix(in srgb, var(--secondary-container) 75%, transparent); color: var(--on-secondary-container); }
+    .pill-neutral { background: var(--surface-variant); color: var(--on-surface-variant); }
+    .pill-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+
+    .ingredient-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      color: var(--on-surface-variant);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .ingredient-line svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    .metrics-strip {
+      margin-top: 9px;
+      background: color-mix(in srgb, var(--surface-variant) 65%, transparent);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: calc(11px * var(--app-font-scale));
+    }
+    .metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      color: var(--on-surface);
+    }
+    .metric svg { width: 13px; height: 13px; color: var(--on-surface-variant); flex-shrink: 0; }
+    .metric-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .metric-price {
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .expiry-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .expiry-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .expiry-date svg { width: 14px; height: 14px; color: var(--on-surface-variant); }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: calc(10.5px * var(--app-font-scale));
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-badge svg { width: 13px; height: 13px; }
+    .status-VALID { color: var(--valid-text); background: var(--valid-bg); }
+    .status-EARLY { color: var(--early-text); background: var(--early-bg); }
+    .status-IMPORTANT { color: var(--important-text); background: var(--important-bg); }
+    .status-URGENT, .status-CRITICAL { color: var(--urgent-text); background: var(--urgent-bg); }
+    .status-EXPIRED { color: var(--expired-text); background: var(--expired-bg); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0 14px;
+      height: 44px;
+      font-family: var(--font-display);
+      font-size: calc(13px * var(--app-font-scale));
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-outlined { background: transparent; color: var(--primary); border: 1.5px solid var(--outline); }
+    .btn-danger { background: var(--error); color: #fff; }
+    .btn-danger-outline { background: transparent; color: var(--error); border: 1.5px solid var(--error); }
+    .btn-text { background: transparent; color: var(--primary); height: 36px; padding: 0 8px; }
+    .btn-block { width: 100%; }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row > .btn { flex: 1; }
+
+    /* Extended FAB */
+    .fab {
+      position: absolute;
+      bottom: 76px;
+      left: 16px;
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 16px;
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-display);
+      font-size: calc(13.5px * var(--app-font-scale));
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      z-index: 15;
+    }
+    .fab:active { transform: scale(0.96); }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      height: 64px;
+      background: var(--surface);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .nav-item {
+      flex: 1;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: calc(11px * var(--app-font-scale));
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-pill {
+      width: 54px;
+      height: 28px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .nav-item.active { color: var(--primary); font-weight: 700; }
+    .nav-item.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
+    .nav-pill svg { width: 21px; height: 21px; }
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      left: 8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--error);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Expiry Stat Tiles */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .stat-tile {
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease;
+    }
+    .stat-tile:active { transform: scale(0.96); }
+    .stat-tile.selected { border-width: 2px; border-color: currentColor; }
+    .stat-tile .count { font-family: var(--font-display); font-size: calc(17px * var(--app-font-scale)); font-weight: 800; line-height: 1.2; }
+    .stat-tile .lbl { font-size: calc(10.5px * var(--app-font-scale)); font-weight: 600; margin-top: 2px; }
+
+    /* Filter chips */
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-top: 8px;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: calc(11.5px * var(--app-font-scale));
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Form Controls */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: calc(13px * var(--app-font-scale));
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field { margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: calc(11px * var(--app-font-scale));
+      color: var(--on-surface-variant);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .input, .selector-btn, textarea.input {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: color-mix(in srgb, var(--surface-variant) 40%, var(--surface));
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: calc(13px * var(--app-font-scale));
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus { border-color: var(--primary); border-width: 1.5px; }
+    textarea.input { resize: vertical; min-height: 68px; }
+    .selector-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: right;
+      gap: 8px;
+    }
+    .selector-btn .placeholder { color: var(--on-surface-variant); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 124px; gap: 8px; align-items: end; }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* Autocomplete dropdown */
+    .suggestions-box {
+      margin-top: 6px;
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .suggestion-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: var(--surface-variant); }
+
+    /* Detail Hero */
+    .detail-hero {
+      height: 205px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface-variant);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .detail-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-zoom-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.62);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 70%, transparent);
+    }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-row svg { width: 18px; height: 18px; color: var(--on-surface-variant); margin-top: 2px; flex-shrink: 0; }
+    .detail-row .lbl { font-size: calc(11px * var(--app-font-scale)); color: var(--on-surface-variant); }
+    .detail-row .val { font-size: calc(13.5px * var(--app-font-scale)); font-weight: 600; color: var(--on-surface); }
+
+    /* Switches & Slider */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+    }
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: var(--outline);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      right: 3px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    .switch input:checked + .switch-track { background: var(--primary); }
+    .switch input:checked + .switch-track::after { transform: translateX(-20px); }
+
+    .font-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 28px;
+    }
+    .font-sample {
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--surface-variant) 70%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Notifications */
+    .notif-card.unread {
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+      background: color-mix(in srgb, var(--primary-container) 22%, var(--surface));
+    }
+
+    /* Modals & Bottom Sheets */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      animation: fadeIn 0.16s ease;
+    }
+    .overlay.sheet {
+      align-items: flex-end;
+      padding: 0;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(36px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .dialog {
+      width: 100%;
+      max-width: 390px;
+      max-height: 82%;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: slideUp 0.18s ease;
+    }
+    .bottom-sheet {
+      width: 100%;
+      max-height: 88%;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 14px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      overflow-y: auto;
+      animation: slideUp 0.2s ease;
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--outline);
+      margin: 0 auto 4px;
+    }
+    .picker-list {
+      overflow-y: auto;
+      margin-top: 8px;
+      max-height: 310px;
+    }
+    .picker-item {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .picker-item:hover { background: var(--surface-variant); border-radius: 8px; }
+    .picker-item.selected { color: var(--primary); font-weight: 700; }
+
+    /* Share Cards */
+    .share-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface-variant) 55%, var(--surface));
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      text-align: right;
+      width: 100%;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+    }
+    .share-opt:hover { border-color: var(--primary); }
+    .share-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .share-icon svg { width: 24px; height: 24px; }
+
+    /* Fullscreen Zoomable Image Viewer */
+    .zoom-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeIn 0.16s ease;
+    }
+    .zoom-top {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+    .zoom-title {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .zoom-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .zoom-stage:active { cursor: grabbing; }
+    .zoom-stage img {
+      max-width: 96%;
+      max-height: 94%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      pointer-events: none;
+    }
+    .zoom-bottom {
+      padding: 12px 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2;
+    }
+    .zoom-pill {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .zoom-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-ctrl-btn.primary { background: #006B5E; }
+
+    /* PDF Report Preview */
+    .pdf-paper {
+      background: #FFFFFF;
+      color: #141D1B;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #CFDAD6;
+      font-family: var(--font-body);
+    }
+    .pdf-header {
+      background: #006B5E;
+      color: #fff;
+      padding: 14px 16px;
+      border-bottom: 5px solid #004D43;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pdf-badge-en {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 10px;
+      direction: ltr;
+    }
+    .pdf-hero {
+      margin: 12px;
+      background: #F4F7F6;
+      border: 1px solid #CFDAD6;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .pdf-hero img {
+      width: 82px;
+      height: 82px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #CFDAD6;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .pdf-sec {
+      margin: 10px 12px 0;
+      background: #2B5B6C;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border-right: 5px solid #006B5E;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pdf-table {
+      width: calc(100% - 24px);
+      margin: 4px 12px 0;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .pdf-table td {
+      border: 1px solid #CFDAD6;
+      padding: 6px 8px;
+    }
+    .pdf-table td:first-child {
+      background: #E3F5EE;
+      font-weight: 700;
+      width: 40%;
+    }
+    .pdf-table tr:nth-child(even) td:last-child { background: #F4F7F6; }
+    .pdf-footer {
+      margin: 12px 12px 10px;
+      padding-top: 8px;
+      border-top: 1px solid #CFDAD6;
+      text-align: center;
+      font-size: 10px;
+      color: #4D5E59;
+    }
+
+    /* Snackbar */
+    .snackbar {
+      position: absolute;
+      bottom: 76px;
+      right: 14px;
+      left: 14px;
+      background: #222B29;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 120;
+      text-align: center;
+      animation: slideUp 0.18s ease;
+    }
+    .snackbar.error { background: #8C1D18; }
+
+    /* Empty state */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--on-surface-variant);
+      gap: 10px;
+    }
+
+    /* Print only PDF report */
+    @media print {
+      body * { visibility: hidden; }
+      #pdfPrintArea, #pdfPrintArea * { visibility: visible; }
+      #pdfPrintArea {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Helpful desktop controls panel -->
+    <aside class="side-hint">
+      <div class="side-card">
+        <h3>نهبل فارما — NAHBAL PHARMA</h3>
+        <p>نسخة HTML تفاعلية مدمجة بالكامل (CSS + JS في ملف واحد) تحاكي تصميم ووظائف تطبيق الأندرويد بكل شاشاته وميزاته.</p>
+      </div>
+      <div class="side-card">
+        <h3>ميزات يمكنك تجربتها</h3>
+        <ul>
+          <li>التبديل الفوري بين الوضع النهاري (الافتراضي) والليلي</li>
+          <li>شريط تكبير وتصغير الخط في الإعدادات ونافذة الصلاحية</li>
+          <li>اضغط على أي صورة صنف للتكبير والتحريك</li>
+          <li>إضافة/تعديل صنف مع بلد المنشأ والبحث الذكي عن المادة العلمية</li>
+          <li>مشاركة الصنف بصيغة PDF وExcel وSMS</li>
+        </ul>
+      </div>
+      <button class="side-btn primary" onclick="toggleFullscreen()">عرض بملء الشاشة</button>
+      <button class="side-btn" onclick="resetDemoData()">إعادة البيانات التجريبية</button>
+    </aside>
+
+    <!-- Main Simulated Android Device -->
+    <div class="phone-frame" id="phoneFrame">
+      <div class="status-bar">
+        <span id="clockTxt">09:41</span>
+        <span>5G • 94% ▮</span>
+      </div>
+      <div class="app-viewport" id="appRoot">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden inputs for image selection / camera -->
+  <input type="file" id="hiddenGalleryInput" accept="image/*" style="display:none" />
+  <input type="file" id="hiddenCameraInput" accept="image/*" capture="environment" style="display:none" />
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. SVG ICONS (Material Outlined style)
+         ========================================= */
+      const I = {
+        inventory: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>`,
+        business: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01M9 13h.01M9 17h.01"/></svg>`,
+        expiry: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>`,
+        bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+        bellActive: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M2 8c0-2.2.7-4.3 2-6M22 8a10 10 0 0 0-2-6"/></svg>`,
+        tune: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>`,
+        moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+        sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`,
+        search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>`,
+        close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+        plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>`,
+        back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+        down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+        science: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>`,
+        payments: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+        calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+        share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`,
+        edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+        trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
+        save: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>`,
+        camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+        image: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+        folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+        zoom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>`,
+        fontSize: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>`,
+        refresh: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>`,
+        warn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>`,
+        globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+        pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        pdf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg>`,
+        excel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>`,
+        sms: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+        reset: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+        pill: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>`,
+        receipt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>`
+      };
+
+      /* =========================================
+         2. INLINE SVG PRODUCT ARTWORK (100% OFFLINE)
+         ========================================= */
+      function makeMedicineArt(brand, subtitle, dose, bg1, bg2, accent) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="360" fill="url(#g)"/>
+          <circle cx="420" cy="50" r="90" fill="#ffffff" fill-opacity="0.16"/>
+          <circle cx="60" cy="320" r="110" fill="#ffffff" fill-opacity="0.12"/>
+          <g transform="translate(80,62)">
+            <rect x="0" y="0" width="320" height="236" rx="22" fill="#FFFFFF" stroke="${accent}" stroke-opacity="0.3" stroke-width="3"/>
+            <rect x="0" y="0" width="320" height="58" rx="22" fill="${accent}"/>
+            <rect x="0" y="34" width="320" height="24" fill="${accent}"/>
+            <text x="160" y="37" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NAHBAL PHARMA</text>
+            <text x="160" y="114" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#141D1B" text-anchor="middle">${brand}</text>
+            <text x="160" y="148" font-family="Arial, sans-serif" font-size="18" fill="#4D5E59" text-anchor="middle">${subtitle}</text>
+            <rect x="92" y="168" width="136" height="40" rx="12" fill="${bg1}" fill-opacity="0.22"/>
+            <text x="160" y="195" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="${accent}" text-anchor="middle">${dose}</text>
+          </g>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      /* =========================================
+         3. REFERENCE DATASETS
+         ========================================= */
+      const COUNTRIES = [
+        { ar: 'اليمن', en: 'Yemen', flag: '🇾🇪' },
+        { ar: 'الهند', en: 'India', flag: '🇮🇳' },
+        { ar: 'ألمانيا', en: 'Germany', flag: '🇩🇪' },
+        { ar: 'الصين', en: 'China', flag: '🇨🇳' },
+        { ar: 'تركيا', en: 'Turkey', flag: '🇹🇷' },
+        { ar: 'مصر', en: 'Egypt', flag: '🇪🇬' },
+        { ar: 'فرنسا', en: 'France', flag: '🇫🇷' },
+        { ar: 'الأردن', en: 'Jordan', flag: '🇯🇴' },
+        { ar: 'السعودية', en: 'Saudi Arabia', flag: '🇸🇦' },
+        { ar: 'الإمارات', en: 'UAE', flag: '🇦🇪' },
+        { ar: 'سوريا', en: 'Syria', flag: '🇸🇾' },
+        { ar: 'لبنان', en: 'Lebanon', flag: '🇱🇧' },
+        { ar: 'العراق', en: 'Iraq', flag: '🇮🇶' },
+        { ar: 'الكويت', en: 'Kuwait', flag: '🇰🇼' },
+        { ar: 'عُمان', en: 'Oman', flag: '🇴🇲' },
+        { ar: 'تونس', en: 'Tunisia', flag: '🇹🇳' },
+        { ar: 'المغرب', en: 'Morocco', flag: '🇲🇦' },
+        { ar: 'سويسرا', en: 'Switzerland', flag: '🇨🇭' },
+        { ar: 'المملكة المتحدة', en: 'United Kingdom', flag: '🇬🇧' },
+        { ar: 'الولايات المتحدة', en: 'United States', flag: '🇺🇸' },
+        { ar: 'إيطاليا', en: 'Italy', flag: '🇮🇹' },
+        { ar: 'إسبانيا', en: 'Spain', flag: '🇪🇸' },
+        { ar: 'بلجيكا', en: 'Belgium', flag: '🇧🇪' },
+        { ar: 'هولندا', en: 'Netherlands', flag: '🇳🇱' },
+        { ar: 'اليابان', en: 'Japan', flag: '🇯🇵' },
+        { ar: 'كوريا الجنوبية', en: 'South Korea', flag: '🇰🇷' },
+        { ar: 'باكستان', en: 'Pakistan', flag: '🇵🇰' },
+        { ar: 'ماليزيا', en: 'Malaysia', flag: '🇲🇾' },
+        { ar: 'روسيا', en: 'Russia', flag: '🇷🇺' }
+      ];
+
+      const UNITS = ['mg', 'g', 'mcg', 'IU', 'ml', '%', 'mg/5ml', 'mg/ml', 'IU/ml', 'mg/vial', 'mcg/dose', 'U/ml'];
+
+      const DOSAGE_FORMS = [
+        { ar: 'أقراص', en: 'Tablets' },
+        { ar: 'كبسولات', en: 'Capsules' },
+        { ar: 'شراب', en: 'Syrup' },
+        { ar: 'معلق', en: 'Suspension' },
+        { ar: 'حقن', en: 'Injection' },
+        { ar: 'فيال', en: 'Vial' },
+        { ar: 'أمبول', en: 'Ampoule' },
+        { ar: 'كريم', en: 'Cream' },
+        { ar: 'مرهم', en: 'Ointment' },
+        { ar: 'جل', en: 'Gel' },
+        { ar: 'قطرات عيون', en: 'Eye Drops' },
+        { ar: 'بخاخ أنف', en: 'Nasal Spray' },
+        { ar: 'لبوس / تحاميل', en: 'Suppositories' },
+        { ar: 'فوار', en: 'Effervescent' },
+        { ar: 'أقراص استحلاب', en: 'Lozenges' }
+      ];
+
+      const CURRENCIES = [
+        { code: 'YER', ar: 'ريال يمني', flag: '🇾🇪' },
+        { code: 'SAR', ar: 'ريال سعودي', flag: '🇸🇦' },
+        { code: 'USD', ar: 'دولار أمريكي', flag: '🇺🇸' },
+        { code: 'EUR', ar: 'يورو أوروبي', flag: '🇪🇺' },
+        { code: 'AED', ar: 'درهم إماراتي', flag: '🇦🇪' },
+        { code: 'JOD', ar: 'دينار أردني', flag: '🇯🇴' },
+        { code: 'EGP', ar: 'جنيه مصري', flag: '🇪🇬' },
+        { code: 'KWD', ar: 'دينار كويتي', flag: '🇰🇼' },
+        { code: 'OMR', ar: 'ريال عماني', flag: '🇴🇲' },
+        { code: 'TRY', ar: 'ليرة تركية', flag: '🇹🇷' }
+      ];
+
+      const INGREDIENTS = [
+        { ar: 'سيفترياكسون', en: 'Ceftriaxone', aliases: ['سفت', 'سيف', 'سفترياكسون', 'rocephin'] },
+        { ar: 'سيفيكسيم', en: 'Cefixime', aliases: ['سفتكسيم', 'سفتيكسيم', 'سفت', 'suprax'] },
+        { ar: 'سيفوروكسيم', en: 'Cefuroxime', aliases: ['سفتوروكسيم', 'سيفتوروكسيم', 'سفت', 'zinnat'] },
+        { ar: 'سيفوتاكسيم', en: 'Cefotaxime', aliases: ['سفتاكسيم', 'سيفتاكسيم', 'سفت', 'claforan'] },
+        { ar: 'سيفاليكسين', en: 'Cefalexin', aliases: ['سفتالكسين', 'سفت', 'keflex'] },
+        { ar: 'أموكسيسيلين', en: 'Amoxicillin', aliases: ['اموكس', 'amox', 'amoxil'] },
+        { ar: 'أموكسيسيلين + حمض الكلافولانيك', en: 'Amoxicillin + Clavulanic Acid', compound: true, components: 'Amoxicillin|Clavulanic Acid', aliases: ['اوغمنتين', 'co-amoxiclav', 'augmentin', 'amox'] },
+        { ar: 'أزيثروميسين', en: 'Azithromycin', aliases: ['ازثرو', 'zithromax'] },
+        { ar: 'باراسيتامول', en: 'Paracetamol', aliases: ['بنادول', 'acetaminophen', 'panadol'] },
+        { ar: 'أوميبرازول', en: 'Omeprazole', aliases: ['اوميبرازول', 'losec'] },
+        { ar: 'إيبوبروفين', en: 'Ibuprofen', aliases: ['بروفين', 'brufen'] },
+        { ar: 'ميتفورمين', en: 'Metformin', aliases: ['جلوكوفاج', 'glucophage'] },
+        { ar: 'سيبروفلوكساسين', en: 'Ciprofloxacin', aliases: ['سيبرو', 'ciprobay'] },
+        { ar: 'أملوديبين', en: 'Amlodipine', aliases: ['نورفاسك', 'norvasc'] },
+        { ar: 'لوسارتان', en: 'Losartan', aliases: ['كوزار', 'cozaar'] },
+        { ar: 'ديكلوفيناك الصوديوم', en: 'Diclofenac Sodium', aliases: ['فولتارين', 'voltaren'] },
+        { ar: 'ميترونيدازول', en: 'Metronidazole', aliases: ['فلاجيل', 'flagyl'] },
+        { ar: 'إيسوميبرازول', en: 'Esomeprazole', aliases: ['نيكسيوم', 'nexium'] },
+        { ar: 'ديكساميثازون', en: 'Dexamethasone', aliases: ['ديكسا'] },
+        { ar: 'سالبوتامول', en: 'Salbutamol', aliases: ['فنتولين', 'albuterol', 'ventolin'] }
+      ];
+
+      /* =========================================
+         4. DATE, FORMAT & SECURITY HELPERS
+         ========================================= */
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function norm(str) {
+        return String(str ?? '')
+          .toLowerCase()
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .replace(/[\u064B-\u0652]/g, '')
+          .trim();
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function addDaysISO(days) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + days);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatFullDate(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`; // dd/MM/yyyy
+      }
+
+      function daysUntil(iso) {
+        if (!iso) return null;
+        const [y, m, d] = iso.split('-').map(Number);
+        const target = new Date(y, m - 1, d);
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        return Math.round((target - now) / 86400000);
+      }
+
+      function formatRemaining(days) {
+        if (days === null) return '';
+        if (days < -1) return `منتهي منذ ${-days} يوم`;
+        if (days === -1) return 'منتهي منذ يوم واحد';
+        if (days === 0) return 'ينتهي اليوم';
+        if (days === 1) return 'متبقي يوم واحد';
+        if (days === 2) return 'متبقي يومان';
+        if (days <= 10) return `متبقي ${days} أيام`;
+        return `متبقي ${days} يومًا`;
+      }
+
+      function formatNum(v) {
+        const n = Number(v || 0);
+        return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+      }
+
+      function flagForCountry(name) {
+        const n = norm(name);
+        if (!n) return '';
+        const found = COUNTRIES.find(c => norm(c.ar) === n || norm(c.en) === n);
+        return found ? found.flag : '';
+      }
+
+      function currencyFlag(code) {
+        const c = CURRENCIES.find(x => x.code === code);
+        return c ? c.flag : '';
+      }
+
+      function evaluateExpiry(iso, s) {
+        const days = daysUntil(iso);
+        if (days === null) return { level: 'VALID', bucket: 'NO_EXPIRY', label: 'بدون تاريخ', days: null };
+        if (days < 0) return { level: 'EXPIRED', bucket: 'EXPIRED', label: 'منتهية الصلاحية', days };
+        if (days <= s.criticalDays) return { level: 'CRITICAL', bucket: 'URGENT', label: 'شديد الأهمية', days };
+        if (days <= s.urgentDays) return { level: 'URGENT', bucket: 'URGENT', label: 'تنبيه عاجل', days };
+        if (days <= s.importantDays) return { level: 'IMPORTANT', bucket: 'APPROACHING', label: 'تنبيه مهم', days };
+        if (days <= s.earlyAlertDays) return { level: 'EARLY', bucket: 'APPROACHING', label: 'تنبيه مبكر', days };
+        return { level: 'VALID', bucket: 'VALID', label: 'صالحة', days };
+      }
+
+      /* =========================================
+         5. DEFAULT STATE & PERSISTENCE
+         ========================================= */
+      const STORAGE_KEY = 'nahbal_pharma_web_state_v2';
+
+      function buildInitialData() {
+        return {
+          prefs: {
+            darkMode: false, // STRICT LIGHT MODE DEFAULT
+            fontScale: 1.0
+          },
+          settings: {
+            alertsEnabled: true,
+            expiredAlertEnabled: true,
+            earlyAlertValue: 2,
+            earlyAlertUnit: 'MONTHS',
+            earlyAlertDays: 60,
+            importantDays: 30,
+            urgentDays: 7,
+            criticalDays: 1,
+            persistentStatus: false,
+            exactAlarm: false
+          },
+          suppliers: [
+            { id: 1, name: 'شركة النور الدوائية', phone: '770112233', email: 'sales@alnoor-pharma.ye', address: 'صنعاء — شارع الزبيري', notes: 'مورد معتمد للأدوية الأوروبية والهندية' },
+            { id: 2, name: 'مؤسسة الشفاء الحديثة', phone: '733445566', email: 'orders@alshifa.ye', address: 'عدن — المنصورة', notes: 'توصيل أسبوعي منتظم' },
+            { id: 3, name: 'مخازن الإخوة فارما', phone: '711998877', email: 'info@brotherspharma.ye', address: 'تعز — شارع جمال', notes: 'أصناف عربية وهندية بأسعار الجملة' }
+          ],
+          products: [
+            {
+              id: 101,
+              supplierId: 1,
+              nameAr: 'سيفترياكسون 1 جم',
+              nameEn: 'Ceftriaxone 1g Vial',
+              strengthValue: '1',
+              strengthUnit: 'g',
+              ingredientAr: 'سيفترياكسون',
+              ingredientEn: 'Ceftriaxone',
+              isCompound: false,
+              compoundComponents: '',
+              quantity: 180,
+              dosageFormAr: 'فيال',
+              dosageFormEn: 'Vial',
+              countryOfOrigin: 'الهند',
+              price: 1200,
+              currencyCode: 'YER',
+              expiryDate: addDaysISO(240),
+              quotationDate: todayISO(),
+              image: makeMedicineArt('CEFTRIAXONE', 'IV / IM Injection Vial', '1 g', '#006B5E', '#2B5B6C', '#006B5E'),
+              notes: 'يحفظ في درجة حرارة أقل من 25 مئوية بعيدًا عن الضوء المباشر.'
+            },
+            {
+              id: 102,
+              supplierId: 2,
+              nameAr: 'أوغمنتين 625 ملغ',
+              nameEn: 'Augmentin 625mg',
+              strengthValue: '625',
+              strengthUnit: 'mg',
+              ingredientAr: 'أموكسيسيلين + حمض الكلافولانيك',
+              ingredientEn: 'Amoxicillin + Clavulanic Acid',
+              isCompound: true,
+              compoundComponents: 'Amoxicillin|Clavulanic Acid',
+              quantity: 75,
+              dosageFormAr: 'أقراص',
+              dosageFormEn: 'Tablets',
+              countryOfOrigin: 'المملكة المتحدة',
+              price: 4200,
+              currencyCode: 'YER',
+              expiryDate: addDaysISO(38),
+              quotationDate: addDaysISO(-5),
+              image: makeMedicineArt('AUGMENTIN', 'Amoxicillin + Clavulanate', '625 mg', '#2B5B6C', '#0E7A56', '#2B5B6C'),
+              notes: 'مضاد حيوي واسع الطيف — دفعة B-2026-44.'
+            },
+            {
+              id: 103,
+              supplierId: 1,
+              nameAr: 'سيفيكسيم 400 ملغ',
+              nameEn: 'Cefixime 400mg',
+              strengthValue: '400',
+              strengthUnit: 'mg',
+              ingredientAr: 'سيفيكسيم',
+              ingredientEn: 'Cefixime',
+              isCompound: false,
+              compoundComponents: '',
+              quantity: 42,
+              dosageFormAr: 'كبسولات',
+              dosageFormEn: 'Capsules',
+              countryOfOrigin: 'الأردن',
+              price: 2800,
+              currencyCode: 'YER',
+              expiryDate: addDaysISO(5),
+              quotationDate: addDaysISO(-14),
+              image: makeMedicineArt('CEFIXIME', 'Oral Antibiotic Capsules', '400 mg', '#9A5B00', '#C24E08', '#9A5B00'),
+              notes: 'الأولوية للصرف — قريب جدًا من الانتهاء.'
+            },
+            {
+              id: 104,
+              supplierId: 3,
+              nameAr: 'أوميبرازول 20 ملغ',
+              nameEn: 'Omeprazole 20mg',
+              strengthValue: '20',
+              strengthUnit: 'mg',
+              ingredientAr: 'أوميبرازول',
+              ingredientEn: 'Omeprazole',
+              isCompound: false,
+              compoundComponents: '',
+              quantity: 120,
+              dosageFormAr: 'كبسولات',
+              dosageFormEn: 'Capsules',
+              countryOfOrigin: 'ألمانيا',
+              price: 18,
+              currencyCode: 'SAR',
+              expiryDate: addDaysISO(310),
+              quotationDate: todayISO(),
+              image: makeMedicineArt('OMEPRAZOLE', 'Delayed-Release Capsules', '20 mg', '#164352', '#005046', '#164352'),
+              notes: 'عبوة 28 كبسولة.'
+            },
+            {
+              id: 105,
+              supplierId: 2,
+              nameAr: 'باراسيتامول 500 ملغ',
+              nameEn: 'Paracetamol 500mg',
+              strengthValue: '500',
+              strengthUnit: 'mg',
+              ingredientAr: 'باراسيتامول',
+              ingredientEn: 'Paracetamol',
+              isCompound: false,
+              compoundComponents: '',
+              quantity: 20,
+              dosageFormAr: 'أقراص',
+              dosageFormEn: 'Tablets',
+              countryOfOrigin: 'اليمن',
+              price: 650,
+              currencyCode: 'YER',
+              expiryDate: addDaysISO(-6),
+              quotationDate: addDaysISO(-120),
+              image: makeMedicineArt('PARACETAMOL', 'Analgesic & Antipyretic', '500 mg', '#B3261E', '#7D1119', '#B3261E'),
+              notes: 'يرجى السحب من الرف وعمل مرتجع للمورد.'
+            }
+          ],
+          notifications: [
+            { id: 1, productId: 105, level: 'EXPIRED', title: 'صنف منتهي الصلاحية: باراسيتامول 500 ملغ', message: 'تجاوز هذا الصنف تاريخ الانتهاء منذ 6 أيام. يرجى إبعاده عن البيع فورًا.', date: todayISO(), read: false },
+            { id: 2, productId: 103, level: 'URGENT', title: 'تنبيه عاجل: سيفيكسيم 400 ملغ', message: 'متبقي 5 أيام فقط على انتهاء الصلاحية — مورد: شركة النور الدوائية.', date: todayISO(), read: false },
+            { id: 3, productId: 102, level: 'EARLY', title: 'تنبيه مبكر: أوغمنتين 625 ملغ', message: 'متبقي 38 يومًا على انتهاء الصلاحية — يوصى بمتابعة حركة الصرف.', date: addDaysISO(-1), read: true }
+          ],
+          nextIds: { product: 200, supplier: 10, notif: 10 }
+        };
+      }
+
+      let db = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return buildInitialData();
+      }
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (_) {
+          // Ignore quota errors if very large photo uploaded
+        }
+      }
+
+      // Runtime UI state
+      const ui = {
+        route: 'inventory', // inventory | suppliers | expiry | notifications | settings | detail | form
+        history: [],
+        detailId: null,
+        editingId: null,
+        invSupplier: null,
+        invSearch: '',
+        supSearch: '',
+        expBucket: 'APPROACHING',
+        expSupplier: null,
+        expShowFont: false,
+        notifFilter: 'ALL',
+        formDraft: null,
+        ingredientQuery: '',
+        modal: null, // null | { type, ... }
+        zoom: null, // null | { src, title, scale, tx, ty }
+        toast: null,
+        toastTimer: null
+      };
+
+      function showToast(msg, isError = false) {
+        ui.toast = { msg, isError };
+        if (ui.toastTimer) clearTimeout(ui.toastTimer);
+        render();
+        ui.toastTimer = setTimeout(() => {
+          ui.toast = null;
+          render();
+        }, 2800);
+      }
+
+      function applyThemeAndFont() {
+        document.body.classList.toggle('dark', !!db.prefs.darkMode);
+        document.documentElement.style.setProperty('--app-font-scale', String(db.prefs.fontScale || 1));
+      }
+
+      function navigate(route, opts = {}) {
+        if (opts.replace) {
+          ui.route = route;
+        } else {
+          if (['inventory', 'suppliers', 'expiry', 'notifications'].includes(route)) {
+            ui.history = [];
+          } else {
+            ui.history.push(ui.route);
+          }
+          ui.route = route;
+        }
+        if (opts.detailId) ui.detailId = opts.detailId;
+        if (opts.editingId !== undefined) ui.editingId = opts.editingId;
+        render();
+      }
+
+      function goBack() {
+        ui.route = ui.history.pop() || 'inventory';
+        render();
+      }
+
+      function getSupplier(id) {
+        return db.suppliers.find(s => s.id === id) || { id: 0, name: 'مورد غير محدد', phone: '', email: '', address: '' };
+      }
+
+      function getProduct(id) {
+        return db.products.find(p => p.id === id) || null;
+      }
+
+      function unreadCount() {
+        return db.notifications.filter(n => !n.read).length;
+      }
+
+      /* =========================================
+         6. GLOBAL HELPERS EXPOSED TO UI HANDLERS
+         ========================================= */
+      window.toggleFullscreen = function () {
+        document.getElementById('stage').classList.toggle('fullscreen');
+      };
+
+      window.resetDemoData = function () {
+        db = buildInitialData();
+        persist();
+        ui.route = 'inventory';
+        ui.invSupplier = null;
+        ui.invSearch = '';
+        ui.modal = null;
+        ui.zoom = null;
+        applyThemeAndFont();
+        showToast('تمت إعادة البيانات التجريبية بنجاح.');
+      };
+
+      window.app = {
+        nav: (r) => navigate(r),
+        back: () => goBack(),
+        toggleTheme: () => {
+          db.prefs.darkMode = !db.prefs.darkMode;
+          persist();
+          applyThemeAndFont();
+          render();
+          showToast(db.prefs.darkMode ? 'تم تفعيل الوضع الليلي' : 'تم تفعيل الوضع النهاري');
+        },
+        setDark: (val) => {
+          db.prefs.darkMode = !!val;
+          persist();
+          applyThemeAndFont();
+          render();
+        },
+        setFontScale: (val) => {
+          const v = Math.min(1.4, Math.max(0.85, Math.round(Number(val) * 100) / 100));
+          db.prefs.fontScale = v;
+          persist();
+          applyThemeAndFont();
+          document.querySelectorAll('.font-pct-badge').forEach(el => el.textContent = Math.round(v * 100) + '%');
+        },
+        resetFont: () => {
+          db.prefs.fontScale = 1.0;
+          persist();
+          applyThemeAndFont();
+          render();
+        },
+        openDetail: (id) => navigate('detail', { detailId: id }),
+        openNewProduct: () => {
+          ui.editingId = null;
+          ui.ingredientQuery = '';
+          ui.formDraft = {
+            id: 0,
+            supplierId: ui.invSupplier || (db.suppliers[0]?.id ?? null),
+            nameAr: '',
+            nameEn: '',
+            strengthValue: '',
+            strengthUnit: 'mg',
+            ingredientAr: '',
+            ingredientEn: '',
+            isCompound: false,
+            compoundComponents: '',
+            quantity: '',
+            dosageFormAr: '',
+            dosageFormEn: '',
+            countryOfOrigin: '',
+            price: '',
+            currencyCode: 'YER',
+            expiryDate: '',
+            quotationDate: todayISO(), // Defaults to TODAY
+            image: '',
+            notes: ''
+          };
+          navigate('form', { editingId: 0 });
+        },
+        openEditProduct: (id) => {
+          const p = getProduct(id);
+          if (!p) return;
+          ui.editingId = id;
+          ui.ingredientQuery = '';
+          ui.formDraft = { ...p, quantity: String(p.quantity ?? ''), price: String(p.price ?? '') };
+          navigate('form', { editingId: id });
+        },
+        setInvSearch: (v) => { ui.invSearch = v; renderInventoryListOnly(); },
+        clearInvSearch: () => { ui.invSearch = ''; render(); },
+        clearInvFilters: () => { ui.invSearch = ''; ui.invSupplier = null; render(); },
+        setSupSearch: (v) => { ui.supSearch = v; render(); },
+        setExpBucket: (b) => { ui.expBucket = b; render(); },
+        toggleExpFont: () => { ui.expShowFont = !ui.expShowFont; render(); },
+        viewSupplierProducts: (id) => {
+          ui.invSupplier = id;
+          navigate('inventory');
+        },
+        openNotifConfig: () => {
+          ui.modal = { type: 'notifConfig' };
+          render();
+        },
+        runExpiryCheck: () => {
+          let added = 0;
+          db.products.forEach(p => {
+            const ev = evaluateExpiry(p.expiryDate, db.settings);
+            if (ev.bucket === 'EXPIRED' || ev.bucket === 'URGENT' || ev.bucket === 'APPROACHING') {
+              const exists = db.notifications.some(n => n.productId === p.id && n.level === ev.level);
+              if (!exists) {
+                db.notifications.unshift({
+                  id: db.nextIds.notif++,
+                  productId: p.id,
+                  level: ev.level,
+                  title: `${ev.label}: ${p.nameAr || p.nameEn}`,
+                  message: `${formatRemaining(ev.days)} — المورد: ${getSupplier(p.supplierId).name}`,
+                  date: todayISO(),
+                  read: false
+                });
+                added++;
+              }
+            }
+          });
+          persist();
+          showToast(added > 0 ? `اكتمل الفحص وتم تسجيل ${added} تنبيه جديد.` : 'اكتمل الفحص — لا توجد تنبيهات جديدة.');
+        },
+        markNotifRead: (id, openProduct) => {
+          const n = db.notifications.find(x => x.id === id);
+          if (n) n.read = true;
+          persist();
+          if (openProduct && n && getProduct(n.productId)) navigate('detail', { detailId: n.productId });
+          else render();
+        },
+        markAllRead: () => {
+          db.notifications.forEach(n => n.read = true);
+          persist();
+          showToast('تم تحديد جميع التنبيهات كمقروءة.');
+        },
+        clearReadNotifs: () => {
+          db.notifications = db.notifications.filter(n => !n.read);
+          persist();
+          showToast('تم حذف التنبيهات المقروءة.');
+        },
+        setNotifFilter: (f) => { ui.notifFilter = f; render(); },
+        openModal: (type, extra = {}) => { ui.modal = { type, query: '', ...extra }; render(); },
+        closeModal: () => { ui.modal = null; render(); },
+        modalQuery: (q) => {
+          if (!ui.modal) return;
+          ui.modal.query = q;
+          renderModalListOnly();
+        },
+        openZoom: (src, title) => {
+          if (!src) return;
+          ui.zoom = { src, title: title || 'صورة الصنف', scale: 1, tx: 0, ty: 0 };
+          render();
+        },
+        closeZoom: () => { ui.zoom = null; render(); },
+        zoomStep: (delta) => {
+          if (!ui.zoom) return;
+          ui.zoom.scale = Math.min(5, Math.max(1, +(ui.zoom.scale + delta).toFixed(2)));
+          if (ui.zoom.scale <= 1.01) { ui.zoom.tx = 0; ui.zoom.ty = 0; }
+          updateZoomTransform();
+        },
+        zoomReset: () => {
+          if (!ui.zoom) return;
+          ui.zoom.scale = 1; ui.zoom.tx = 0; ui.zoom.ty = 0;
+          updateZoomTransform();
+        },
+        openShare: (id) => {
+          const p = getProduct(id);
+          if (!p) return;
+          ui.modal = { type: 'share', productId: id };
+          render();
+        },
+        sharePdf: (id) => {
+          ui.modal = { type: 'pdfPreview', productId: id };
+          render();
+        },
+        printPdf: () => {
+          window.print();
+        },
+        downloadExcel: (id) => {
+          const p = getProduct(id);
+          if (!p) return;
+          const sup = getSupplier(p.supplierId);
+          const ev = evaluateExpiry(p.expiryDate, db.settings);
+          const flag = flagForCountry(p.countryOfOrigin);
+          const statusBg = ev.level === 'VALID' ? '#E3F5EE' : (ev.level === 'EXPIRED' || ev.level === 'URGENT' || ev.level === 'CRITICAL' ? '#FDECEB' : '#FFF3DC');
+          const statusFg = ev.level === 'VALID' ? '#0E7A56' : (ev.level === 'EXPIRED' || ev.level === 'URGENT' || ev.level === 'CRITICAL' ? '#B3261E' : '#9A5B00');
+          const html = `<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>
+            body{font-family:Arial,sans-serif;direction:rtl}
+            table{border-collapse:collapse;width:680px}
+            td,th{border:1px solid #BECBC7;padding:8px 10px;font-size:13px;vertical-align:middle}
+            .hdr{background:#006B5E;color:#fff;font-size:18px;font-weight:bold;text-align:center}
+            .sub{background:#E3F5EE;color:#004D43;text-align:center;font-size:12px}
+            .sec{background:#2B5B6C;color:#fff;font-weight:bold;text-align:right}
+            .lbl{background:#E7EFED;font-weight:bold;width:210px}
+            .alt{background:#F4F7F6}
+          </style></head><body><table>
+            <tr><td colspan="2" class="hdr">نهبل فارما — بطاقة بيانات الصنف الدوائي</td></tr>
+            <tr><td colspan="2" class="sub">تاريخ التقرير: ${esc(formatFullDate(todayISO()))}</td></tr>
+            <tr><td colspan="2" class="sec">المواصفات الدوائية والمخزون</td></tr>
+            <tr><td class="lbl">اسم الصنف (عربي)</td><td>${esc(p.nameAr || '—')}</td></tr>
+            <tr><td class="lbl">اسم الصنف (إنجليزي)</td><td class="alt">${esc(p.nameEn || '—')}</td></tr>
+            <tr><td class="lbl">المادة العلمية</td><td>${esc([p.ingredientAr, p.ingredientEn].filter(Boolean).join(' — ') || '—')}</td></tr>
+            <tr><td class="lbl">تركيز العلاج والوحدة</td><td class="alt">${esc(p.strengthValue ? `${p.strengthValue} ${p.strengthUnit}` : 'غير محدد')}</td></tr>
+            <tr><td class="lbl">الشكل العلاجي</td><td>${esc([p.dosageFormAr, p.dosageFormEn].filter(Boolean).join(' — ') || 'غير محدد')}</td></tr>
+            <tr><td class="lbl">بلد المنشأ</td><td class="alt">${esc(p.countryOfOrigin ? `${flag} ${p.countryOfOrigin}` : 'غير محدد')}</td></tr>
+            <tr><td class="lbl">الكمية المتوفرة</td><td>${esc(formatNum(p.quantity))}</td></tr>
+            <tr><td class="lbl">السعر والعملة</td><td class="alt" style="color:#0E7A56;font-weight:bold">${esc(formatNum(p.price))} ${esc(p.currencyCode)}</td></tr>
+            <tr><td class="lbl">تاريخ انتهاء الصلاحية</td><td>${esc(formatFullDate(p.expiryDate) || 'غير محدد')}</td></tr>
+            <tr><td class="lbl">حالة الصلاحية</td><td style="background:${statusBg};color:${statusFg};font-weight:bold;text-align:center">${esc(ev.label)} ${ev.days !== null ? '— ' + esc(formatRemaining(ev.days)) : ''}</td></tr>
+            <tr><td class="lbl">تاريخ عرض السعر</td><td>${esc(formatFullDate(p.quotationDate) || 'غير محدد')}</td></tr>
+            <tr><td colspan="2" class="sec">بيانات المورد</td></tr>
+            <tr><td class="lbl">اسم المورد</td><td>${esc(sup.name)}</td></tr>
+            <tr><td class="lbl">رقم الهاتف</td><td class="alt">${esc(sup.phone || '—')}</td></tr>
+            <tr><td class="lbl">العنوان</td><td>${esc(sup.address || '—')}</td></tr>
+            ${p.notes ? `<tr><td colspan="2" class="sec">ملاحظات إضافية</td></tr><tr><td colspan="2">${esc(p.notes)}</td></tr>` : ''}
+          </table></body></html>`;
+          const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `nahbal_${(p.nameEn || p.nameAr || 'product').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_')}.xls`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          ui.modal = null;
+          showToast('تم تحميل ملف Excel بنجاح (تنسيق عربي RTL).');
+        },
+        shareSms: (id) => {
+          const p = getProduct(id);
+          if (!p) return;
+          const sup = getSupplier(p.supplierId);
+          const ev = evaluateExpiry(p.expiryDate, db.settings);
+          const lines = [
+            'بيانات صنف دوائي — نهبل فارما',
+            '──────────────',
+            p.nameAr ? `الاسم: ${p.nameAr}` : '',
+            p.nameEn ? `English: ${p.nameEn}` : '',
+            p.strengthValue ? `التركيز: ${p.strengthValue} ${p.strengthUnit}` : '',
+            (p.ingredientAr || p.ingredientEn) ? `المادة العلمية: ${[p.ingredientAr, p.ingredientEn].filter(Boolean).join(' / ')}` : '',
+            p.dosageFormAr ? `الشكل العلاجي: ${p.dosageFormAr}` : '',
+            p.countryOfOrigin ? `بلد المنشأ: ${p.countryOfOrigin}` : '',
+            `الكمية: ${formatNum(p.quantity)}`,
+            `السعر: ${formatNum(p.price)} ${p.currencyCode}`,
+            p.expiryDate ? `تاريخ الانتهاء: ${formatFullDate(p.expiryDate)} (${ev.label})` : '',
+            p.quotationDate ? `تاريخ عرض السعر: ${formatFullDate(p.quotationDate)}` : '',
+            `المورد: ${sup.name}`,
+            sup.phone ? `هاتف المورد: ${sup.phone}` : '',
+            p.notes ? `ملاحظات: ${p.notes}` : ''
+          ].filter(Boolean).join('\n');
+          ui.modal = { type: 'smsPreview', productId: id, body: lines, hasImage: !!p.image };
+          render();
+        },
+        sendSmsNow: (id) => {
+          const m = ui.modal;
+          if (!m) return;
+          try {
+            if (navigator.clipboard) navigator.clipboard.writeText(m.body);
+          } catch (_) {}
+          if (m.hasImage) {
+            ui.modal = { type: 'smsImagePrompt', productId: id };
+            render();
+            showToast('تم نسخ نص SMS — يمكنك إرسال الصورة الآن.');
+          } else {
+            ui.modal = null;
+            showToast('تم تجهيز ونسخ رسالة SMS بنجاح.');
+          }
+        },
+        downloadProductImage: (id) => {
+          const p = getProduct(id);
+          if (!p || !p.image) return;
+          const a = document.createElement('a');
+          a.href = p.image;
+          a.download = `nahbal_img_${p.id}.png`;
+          a.click();
+          ui.modal = null;
+          showToast('تم تجهيز صورة الصنف للإرسال بشكل منفصل.');
+        },
+        updateDraft: (key, val) => {
+          if (!ui.formDraft) return;
+          ui.formDraft[key] = val;
+          if (key === 'ingredientAr' || key === 'ingredientEn') {
+            ui.ingredientQuery = val;
+            renderIngredientSuggestions();
+          }
+        },
+        selectIngredient: (idx) => {
+          const ing = INGREDIENTS[idx];
+          if (!ing || !ui.formDraft) return;
+          ui.formDraft.ingredientAr = ing.ar;
+          ui.formDraft.ingredientEn = ing.en;
+          ui.formDraft.isCompound = !!ing.compound;
+          ui.formDraft.compoundComponents = ing.components || '';
+          ui.ingredientQuery = '';
+          render();
+        },
+        pickGallery: () => document.getElementById('hiddenGalleryInput').click(),
+        pickCamera: () => document.getElementById('hiddenCameraInput').click(),
+        removeDraftImg: () => { if (ui.formDraft) { ui.formDraft.image = ''; render(); } },
+        saveProduct: () => {
+          const d = ui.formDraft;
+          if (!d) return;
+          if (!d.supplierId) return showToast('يرجى اختيار المورد أولًا.', true);
+          if (!d.nameAr.trim() && !d.nameEn.trim()) return showToast('يرجى إدخال اسم الصنف بالعربية أو الإنجليزية.', true);
+          const rec = {
+            ...d,
+            nameAr: d.nameAr.trim(),
+            nameEn: d.nameEn.trim(),
+            ingredientAr: d.ingredientAr.trim(),
+            ingredientEn: d.ingredientEn.trim(),
+            countryOfOrigin: d.countryOfOrigin.trim(),
+            quantity: Math.max(0, Number(d.quantity || 0)),
+            price: Math.max(0, Number(d.price || 0)),
+            notes: d.notes.trim()
+          };
+          if (rec.id && rec.id > 0) {
+            const idx = db.products.findIndex(x => x.id === rec.id);
+            if (idx >= 0) db.products[idx] = rec;
+            persist();
+            showToast('تم حفظ تعديلات الصنف بنجاح.');
+            navigate('detail', { detailId: rec.id, replace: true });
+          } else {
+            rec.id = db.nextIds.product++;
+            db.products.unshift(rec);
+            persist();
+            showToast('تمت إضافة الصنف بنجاح.');
+            navigate('detail', { detailId: rec.id, replace: true });
+          }
+        },
+        confirmDeleteProduct: (id) => {
+          ui.modal = { type: 'deleteProduct', productId: id };
+          render();
+        },
+        doDeleteProduct: (id) => {
+          db.products = db.products.filter(p => p.id !== id);
+          db.notifications = db.notifications.filter(n => n.productId !== id);
+          persist();
+          ui.modal = null;
+          showToast('تم حذف الصنف بنجاح.');
+          navigate('inventory');
+        },
+        openSupplierEditor: (id = 0, selectInForm = false) => {
+          const existing = id ? db.suppliers.find(s => s.id === id) : null;
+          ui.modal = {
+            type: 'supplierEditor',
+            selectInForm,
+            draft: existing ? { ...existing } : { id: 0, name: '', phone: '', email: '', address: '', notes: '' }
+          };
+          render();
+        },
+        saveSupplier: () => {
+          const m = ui.modal;
+          if (!m) return;
+          const name = (document.getElementById('supEdName')?.value || '').trim();
+          if (!name) return showToast('يرجى إدخال اسم المورد.', true);
+          const obj = {
+            id: m.draft.id || db.nextIds.supplier++,
+            name,
+            phone: (document.getElementById('supEdPhone')?.value || '').trim(),
+            email: (document.getElementById('supEdEmail')?.value || '').trim(),
+            address: (document.getElementById('supEdAddr')?.value || '').trim(),
+            notes: (document.getElementById('supEdNotes')?.value || '').trim()
+          };
+          const idx = db.suppliers.findIndex(s => s.id === obj.id);
+          if (idx >= 0) db.suppliers[idx] = obj;
+          else db.suppliers.push(obj);
+          if (m.selectInForm && ui.formDraft) ui.formDraft.supplierId = obj.id;
+          persist();
+          ui.modal = null;
+          showToast(idx >= 0 ? 'تم تحديث بيانات المورد.' : 'تمت إضافة المورد بنجاح.');
+        },
+        deleteSupplier: (id) => {
+          const count = db.products.filter(p => p.supplierId === id).length;
+          if (count > 0) {
+            return showToast(`لا يمكن حذف المورد لوجود ${count} صنف مرتبط به.`, true);
+          }
+          db.suppliers = db.suppliers.filter(s => s.id !== id);
+          persist();
+          showToast('تم حذف المورد بنجاح.');
+        },
+        selectPickerVal: (val) => {
+          const m = ui.modal;
+          if (!m) return;
+          if (m.type === 'pickInvSupplier') ui.invSupplier = val === 'ALL' ? null : Number(val);
+          if (m.type === 'pickExpSupplier') ui.expSupplier = val === 'ALL' ? null : Number(val);
+          if (m.type === 'pickFormSupplier' && ui.formDraft) ui.formDraft.supplierId = Number(val);
+          if (m.type === 'pickUnit' && ui.formDraft) ui.formDraft.strengthUnit = val;
+          if (m.type === 'pickCurrency' && ui.formDraft) ui.formDraft.currencyCode = val;
+          if (m.type === 'pickCountry' && ui.formDraft) ui.formDraft.countryOfOrigin = val;
+          if (m.type === 'pickDosage' && ui.formDraft) {
+            const f = DOSAGE_FORMS[Number(val)];
+            if (f) { ui.formDraft.dosageFormAr = f.ar; ui.formDraft.dosageFormEn = f.en; }
+          }
+          ui.modal = null;
+          render();
+        },
+        saveCustomCountry: () => {
+          const v = (document.getElementById('customCountryInp')?.value || '').trim();
+          if (!v || !ui.formDraft) return;
+          ui.formDraft.countryOfOrigin = v;
+          ui.modal = null;
+          render();
+        },
+        setSettingPreset: (val, unit, days) => {
+          db.settings.earlyAlertValue = val;
+          db.settings.earlyAlertUnit = unit;
+          db.settings.earlyAlertDays = days;
+          persist();
+          render();
+        },
+        saveSettingsForm: () => {
+          const v = Math.max(1, Number(document.getElementById('setEarlyVal')?.value || 2));
+          const u = db.settings.earlyAlertUnit;
+          const mult = u === 'DAYS' ? 1 : (u === 'YEARS' ? 365 : 30);
+          db.settings.earlyAlertValue = v;
+          db.settings.earlyAlertDays = v * mult;
+          db.settings.importantDays = Math.max(1, Number(document.getElementById('setImp')?.value || 30));
+          db.settings.urgentDays = Math.max(1, Number(document.getElementById('setUrg')?.value || 7));
+          db.settings.criticalDays = Math.max(0, Number(document.getElementById('setCrit')?.value || 1));
+          persist();
+          showToast('تم حفظ إعدادات الصلاحية وإعادة الجدولة.');
+        },
+        scrollToAlerts: () => {
+          const el = document.getElementById('alertsSettingsAnchor');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      // Handle real file picker / camera image uploads cleanly
+      function handleFileUpload(ev) {
+        const file = ev.target.files?.[0];
+        ev.target.value = '';
+        if (!file || !ui.formDraft) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          ui.formDraft.image = String(reader.result || '');
+          showToast('تم تجهيز وحفظ صورة الصنف بنجاح.');
+        };
+        reader.onerror = () => showToast('تعذر قراءة الصورة المختارة.', true);
+        reader.readAsDataURL(file);
+      }
+      document.getElementById('hiddenGalleryInput').addEventListener('change', handleFileUpload);
+      document.getElementById('hiddenCameraInput').addEventListener('change', handleFileUpload);
+
+      /* =========================================
+         7. SCREEN RENDERERS
+         ========================================= */
+      function expiryBadgeHtml(ev, compact = false) {
+        const icon = ev.level === 'EXPIRED' ? I.warn : (ev.level === 'VALID' ? I.check : I.warn);
+        const text = ev.days === null
+          ? 'بدون تاريخ'
+          : (ev.level === 'EXPIRED'
+              ? `منتهية (${-ev.days} ي)`
+              : (compact ? `${ev.label} • ${ev.days}ي` : `${ev.label} • ${formatRemaining(ev.days)}`));
+        return `<span class="status-badge status-${ev.level}">${icon}${esc(text)}</span>`;
+      }
+
+      function computeSummary() {
+        const s = { total: 0, approaching: 0, urgent: 0, expired: 0, valid: 0 };
+        db.products.forEach(p => {
+          const ev = evaluateExpiry(p.expiryDate, db.settings);
+          if (p.expiryDate) s.total++;
+          if (ev.bucket === 'APPROACHING') s.approaching++;
+          if (ev.bucket === 'URGENT') s.urgent++;
+          if (ev.bucket === 'EXPIRED') s.expired++;
+          if (ev.bucket === 'VALID') s.valid++;
+        });
+        return s;
+      }
+
+      function filteredInventoryProducts() {
+        const q = norm(ui.invSearch);
+        return db.products.filter(p => {
+          if (ui.invSupplier && p.supplierId !== ui.invSupplier) return false;
+          if (!q) return true;
+          const sup = getSupplier(p.supplierId).name;
+          const hay = norm(`${p.nameAr} ${p.nameEn} ${p.ingredientAr} ${p.ingredientEn} ${p.strengthValue} ${p.strengthUnit} ${p.countryOfOrigin} ${sup}`);
+          return hay.includes(q);
+        });
+      }
+
+      function renderProductCard(p) {
+        const sup = getSupplier(p.supplierId);
+        const ev = evaluateExpiry(p.expiryDate, db.settings);
+        const flag = flagForCountry(p.countryOfOrigin);
+        const ing = [p.ingredientAr, p.ingredientEn ? `<span class="ltr">${esc(p.ingredientEn)}</span>` : ''].filter(Boolean).join(' - ');
+        return `
+          <div class="card clickable" onclick="app.openDetail(${p.id})">
+            <div class="prod-top">
+              <div class="prod-thumb" onclick="event.stopPropagation(); app.openZoom('${esc(p.image)}', '${esc(p.nameAr || p.nameEn)}')">
+                ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.nameAr)}" loading="lazy" /><div class="zoom-hint-badge">${I.zoom}</div>` : I.pill}
+              </div>
+              <div class="prod-meta">
+                <div class="prod-title-row">
+                  <div class="t-title-md prod-name-ar">${esc(p.nameAr || p.nameEn)}</div>
+                  <button class="icon-btn primary" style="width:36px;height:36px" title="مشاركة الصنف" onclick="event.stopPropagation(); app.openShare(${p.id})">${I.share}</button>
+                </div>
+                ${p.nameEn && p.nameAr ? `<div class="t-body-sm prod-name-en"><span class="ltr">${esc(p.nameEn)}</span></div>` : ''}
+                <div class="pill-row">
+                  ${p.strengthValue ? `<span class="pill pill-primary ltr">${esc(p.strengthValue)} ${esc(p.strengthUnit)}</span>` : ''}
+                  ${p.dosageFormAr ? `<span class="pill pill-secondary">${esc(p.dosageFormAr)}</span>` : ''}
+                  ${p.countryOfOrigin ? `<span class="pill pill-neutral">${flag || I.globe} ${esc(p.countryOfOrigin)}</span>` : ''}
+                </div>
+                ${ing ? `<div class="t-body-sm ingredient-line">${I.science}<span>${ing}</span></div>` : ''}
+              </div>
+            </div>
+            <div class="metrics-strip">
+              <span class="metric" style="flex:1.2">${I.business}<span class="metric-text">${esc(sup.name)}</span></span>
+              <span class="metric">${I.inventory}<span>الكمية: <span class="ltr">${formatNum(p.quantity)}</span></span></span>
+              <span class="metric metric-price">${I.payments}<span class="ltr">${formatNum(p.price)} ${esc(p.currencyCode)}</span></span>
+            </div>
+            ${p.expiryDate ? `
+              <div class="expiry-row">
+                <span class="t-label expiry-date">${I.calendar} الانتهاء: <span class="ltr">${esc(formatFullDate(p.expiryDate))}</span></span>
+                ${expiryBadgeHtml(ev, true)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderInventoryListOnly() {
+        const container = document.getElementById('invListWrap');
+        if (!container) return render();
+        const items = filteredInventoryProducts();
+        if (!items.length) {
+          container.innerHTML = `<div class="empty-state">
+            <div style="width:68px;height:68px;border-radius:20px;background:var(--surface-variant);display:flex;align-items:center;justify-content:center;color:var(--primary)">${I.inventory}</div>
+            <div class="t-title-lg" style="color:var(--on-surface)">لا توجد أصناف مطابقة</div>
+            <div class="t-body-sm">جرّب تغيير كلمة البحث أو اختيار جميع الموردين.</div>
+            <button class="btn btn-primary" onclick="app.clearInvFilters()">مسح التصفية</button>
+          </div>`;
+        } else {
+          container.innerHTML = items.map(renderProductCard).join('');
+        }
+      }
+
+      function renderInventoryScreen() {
+        const sum = computeSummary();
+        const items = filteredInventoryProducts();
+        const supName = ui.invSupplier ? getSupplier(ui.invSupplier).name : 'جميع الموردين';
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div style="min-width:0;flex:1">
+                <div class="t-title-lg" style="color:var(--primary)">نهبل فارما</div>
+                <div class="t-label" style="color:var(--on-surface-variant)">
+                  ${db.products.length ? `${items.length} صنف • منتهية: ${sum.expired} • قريبة: ${sum.approaching + sum.urgent}` : 'إدارة الأصناف والمخزون'}
+                </div>
+              </div>
+              <div class="header-actions">
+                <button class="icon-btn ${db.prefs.darkMode ? 'theme-dark' : ''}" onclick="app.toggleTheme()" title="${db.prefs.darkMode ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'}">
+                  ${db.prefs.darkMode ? I.sun : I.moon}
+                </button>
+                <button class="icon-btn" onclick="app.nav('notifications')" title="مركز التنبيهات">
+                  ${I.bell}
+                  ${unreadCount() > 0 ? `<span class="badge-dot">${unreadCount()}</span>` : ''}
+                </button>
+                <button class="icon-btn" onclick="app.nav('settings')" title="الإعدادات وتنبيهات الصلاحية">
+                  ${I.tune}
+                </button>
+              </div>
+            </div>
+            <div class="search-strip">
+              <button class="supplier-chip ${ui.invSupplier ? 'active' : ''}" onclick="app.openModal('pickInvSupplier')">
+                <span style="display:flex">${I.business}</span>
+                <span>${esc(supName)}</span>
+                <span style="display:flex">${I.down}</span>
+              </button>
+              <div class="search-box">
+                <span style="display:flex;color:var(--on-surface-variant)">${I.search}</span>
+                <input type="text" placeholder="ابحث بالاسم أو المادة أو البلد..." value="${esc(ui.invSearch)}" oninput="app.setInvSearch(this.value)" />
+                ${ui.invSearch ? `<button class="icon-btn" style="width:28px;height:28px" onclick="app.clearInvSearch()">${I.close}</button>` : ''}
+              </div>
+            </div>
+          </header>
+          <main class="screen-body" id="invListWrap">
+            ${items.length ? items.map(renderProductCard).join('') : `
+              <div class="empty-state">
+                <div style="width:68px;height:68px;border-radius:20px;background:var(--surface-variant);display:flex;align-items:center;justify-content:center;color:var(--primary)">${I.inventory}</div>
+                <div class="t-title-lg" style="color:var(--on-surface)">لا توجد أصناف مطابقة</div>
+                <button class="btn btn-primary" onclick="app.clearInvFilters()">مسح التصفية</button>
+              </div>
+            `}
+          </main>
+          <button class="fab" onclick="app.openNewProduct()">${I.plus}<span>إضافة صنف</span></button>
+        `;
+      }
+
+      function renderSuppliersScreen() {
+        const q = norm(ui.supSearch);
+        const list = db.suppliers.filter(s => !q || norm(s.name).includes(q) || s.phone.includes(ui.supSearch.trim()));
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div>
+                <div class="t-title-lg" style="color:var(--primary)">إدارة الموردين</div>
+                <div class="t-label" style="color:var(--on-surface-variant)">${db.suppliers.length} مورد مسجل</div>
+              </div>
+              <button class="btn btn-primary" style="height:38px" onclick="app.openSupplierEditor(0)">${I.plus} مورد</button>
+            </div>
+            <div class="search-strip">
+              <div class="search-box">
+                <span style="display:flex;color:var(--on-surface-variant)">${I.search}</span>
+                <input type="text" placeholder="ابحث باسم المورد أو رقم الهاتف..." value="${esc(ui.supSearch)}" oninput="app.setSupSearch(this.value)" />
+              </div>
+            </div>
+          </header>
+          <main class="screen-body no-fab">
+            ${list.map(s => {
+              const cnt = db.products.filter(p => p.supplierId === s.id).length;
+              return `
+                <div class="card">
+                  <div class="header-row" style="align-items:flex-start">
+                    <div style="flex:1">
+                      <div class="t-title-md">${esc(s.name)}</div>
+                      <span class="pill pill-primary" style="margin-top:4px">${cnt} صنف مرتبط</span>
+                    </div>
+                    <div class="header-actions">
+                      <button class="icon-btn" onclick="app.openSupplierEditor(${s.id})">${I.edit}</button>
+                      <button class="icon-btn danger" onclick="app.deleteSupplier(${s.id})">${I.trash}</button>
+                    </div>
+                  </div>
+                  ${s.phone ? `<div class="t-body-sm" style="margin-top:8px;color:var(--on-surface-variant);display:flex;gap:6px;align-items:center">${I.phone}<span class="ltr">${esc(s.phone)}</span></div>` : ''}
+                  ${s.address ? `<div class="t-body-sm" style="margin-top:4px;color:var(--on-surface-variant);display:flex;gap:6px;align-items:center">${I.pin}<span>${esc(s.address)}</span></div>` : ''}
+                  <div style="margin-top:8px;display:flex;justify-content:flex-end">
+                    <button class="btn btn-text" onclick="app.viewSupplierProducts(${s.id})">عرض أصناف المورد</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </main>
+        `;
+      }
+
+      function renderFontSliderCard(compact = false) {
+        const pct = Math.round((db.prefs.fontScale || 1) * 100);
+        return `
+          <div class="card" style="${compact ? 'margin-top:8px;padding:10px 12px' : ''}">
+            <div class="header-row">
+              <div style="display:flex;align-items:center;gap:7px">
+                <span style="color:var(--primary);display:flex">${I.fontSize}</span>
+                <span class="t-title-sm" style="color:var(--primary)">حجم الخط</span>
+                <span class="pill pill-primary font-pct-badge">${pct}%</span>
+              </div>
+              <button class="icon-btn" style="width:34px;height:34px" title="إعادة ضبط حجم الخط" onclick="app.resetFont()">${I.reset}</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+              <span style="font-size:11px;color:var(--on-surface-variant)">أ</span>
+              <input class="font-slider" type="range" min="0.85" max="1.40" step="0.05" value="${db.prefs.fontScale}" oninput="app.setFontScale(this.value)" />
+              <span style="font-size:20px;font-weight:700;color:var(--primary)">أ</span>
+            </div>
+            ${compact ? '' : `<div class="font-sample t-body-md">معاينة: سيفترياكسون 1 جم — نهبل فارما</div>`}
+          </div>
+        `;
+      }
+
+      function renderExpiryScreen() {
+        const sum = computeSummary();
+        const filtered = db.products
+          .filter(p => !ui.expSupplier || p.supplierId === ui.expSupplier)
+          .map(p => ({ p, ev: evaluateExpiry(p.expiryDate, db.settings) }))
+          .filter(({ ev }) => ui.expBucket === 'ALL' ? ev.bucket !== 'NO_EXPIRY' : ev.bucket === ui.expBucket)
+          .sort((a, b) => (a.ev.days ?? 99999) - (b.ev.days ?? 99999));
+        const supName = ui.expSupplier ? getSupplier(ui.expSupplier).name : 'جميع الموردين';
+
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div style="flex:1">
+                <div class="t-title-lg" style="color:var(--primary)">الأصناف القريبة من الانتهاء</div>
+                <div class="t-label" style="color:var(--on-surface-variant)">إجمالي الأصناف المراقبة: ${sum.total}</div>
+              </div>
+              <div class="header-actions">
+                <button class="icon-btn ${ui.expShowFont ? 'primary' : ''}" onclick="app.toggleExpFont()" title="ضبط حجم الخط">${I.fontSize}</button>
+                <button class="icon-btn" onclick="app.runExpiryCheck()" title="فحص الصلاحية الآن">${I.refresh}</button>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:8px">
+              <button class="btn btn-primary" onclick="app.nav('settings')">${I.tune}<span>إعدادات التنبيهات</span></button>
+              <button class="btn btn-outlined" onclick="app.openNotifConfig()">${I.bellActive}<span>ضبط الإشعارات</span></button>
+            </div>
+            ${ui.expShowFont ? renderFontSliderCard(true) : ''}
+            <div class="stat-grid">
+              <div class="stat-tile ${ui.expBucket === 'APPROACHING' ? 'selected' : ''}" style="background:var(--early-bg);color:var(--early-text)" onclick="app.setExpBucket('APPROACHING')">
+                <div class="count">${sum.approaching}</div><div class="lbl">قريبة</div>
+              </div>
+              <div class="stat-tile ${ui.expBucket === 'URGENT' ? 'selected' : ''}" style="background:var(--urgent-bg);color:var(--urgent-text)" onclick="app.setExpBucket('URGENT')">
+                <div class="count">${sum.urgent}</div><div class="lbl">عاجلة</div>
+              </div>
+              <div class="stat-tile ${ui.expBucket === 'EXPIRED' ? 'selected' : ''}" style="background:var(--expired-bg);color:var(--expired-text)" onclick="app.setExpBucket('EXPIRED')">
+                <div class="count">${sum.expired}</div><div class="lbl">منتهية</div>
+              </div>
+              <div class="stat-tile ${ui.expBucket === 'VALID' ? 'selected' : ''}" style="background:var(--valid-bg);color:var(--valid-text)" onclick="app.setExpBucket('VALID')">
+                <div class="count">${sum.valid}</div><div class="lbl">صالحة</div>
+              </div>
+            </div>
+            <div class="chip-scroll">
+              <button class="chip ${ui.expSupplier ? 'selected' : ''}" onclick="app.openModal('pickExpSupplier')">${I.business} ${esc(supName)}</button>
+              <button class="chip ${ui.expBucket === 'ALL' ? 'selected' : ''}" onclick="app.setExpBucket('ALL')">الكل</button>
+            </div>
+          </header>
+          <main class="screen-body no-fab">
+            ${filtered.length ? filtered.map(({ p, ev }) => `
+              <div class="card clickable" onclick="app.openDetail(${p.id})" style="display:flex;gap:11px;align-items:center">
+                <div class="prod-thumb" style="width:64px;height:64px" onclick="event.stopPropagation(); app.openZoom('${esc(p.image)}', '${esc(p.nameAr || p.nameEn)}')">
+                  ${p.image ? `<img src="${esc(p.image)}" alt="" />` : I.pill}
+                </div>
+                <div style="flex:1;min-width:0">
+                  <div class="t-title-sm" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(p.nameAr || p.nameEn)}</div>
+                  <div class="t-label" style="color:var(--on-surface-variant);margin:2px 0">${esc(getSupplier(p.supplierId).name)} • الكمية: <span class="ltr">${formatNum(p.quantity)}</span></div>
+                  <div class="expiry-row" style="margin-top:4px">
+                    <span class="t-label expiry-date ltr">${esc(formatFullDate(p.expiryDate))}</span>
+                    ${expiryBadgeHtml(ev, true)}
+                  </div>
+                </div>
+              </div>
+            `).join('') : `
+              <div class="empty-state">
+                <div class="t-title-md">لا توجد أصناف ضمن هذا التصنيف</div>
+              </div>
+            `}
+          </main>
+        `;
+      }
+
+      function renderNotificationsScreen() {
+        const list = db.notifications.filter(n => {
+          if (ui.notifFilter === 'UNREAD') return !n.read;
+          if (ui.notifFilter === 'EXPIRED') return n.level === 'EXPIRED';
+          return true;
+        });
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div>
+                <div class="t-title-lg" style="color:var(--primary)">مركز التنبيهات</div>
+                <div class="t-label" style="color:var(--on-surface-variant)">غير مقروءة: ${unreadCount()}</div>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-text" onclick="app.markAllRead()">قراءة الكل</button>
+              </div>
+            </div>
+            <div class="chip-scroll">
+              <button class="chip ${ui.notifFilter === 'ALL' ? 'selected' : ''}" onclick="app.setNotifFilter('ALL')">الكل</button>
+              <button class="chip ${ui.notifFilter === 'UNREAD' ? 'selected' : ''}" onclick="app.setNotifFilter('UNREAD')">غير مقروءة</button>
+              <button class="chip ${ui.notifFilter === 'EXPIRED' ? 'selected' : ''}" onclick="app.setNotifFilter('EXPIRED')">منتهية الصلاحية</button>
+              <button class="chip" onclick="app.clearReadNotifs()">مسح المقروءة</button>
+            </div>
+          </header>
+          <main class="screen-body no-fab">
+            ${list.length ? list.map(n => `
+              <div class="card clickable notif-card ${n.read ? '' : 'unread'}" onclick="app.markNotifRead(${n.id}, true)">
+                <div class="header-row" style="align-items:flex-start">
+                  <div class="t-title-sm" style="flex:1">${esc(n.title)}</div>
+                  <span class="status-badge status-${n.level}">${n.read ? 'مقروء' : 'جديد'}</span>
+                </div>
+                <div class="t-body-sm" style="color:var(--on-surface-variant);margin-top:5px">${esc(n.message)}</div>
+                <div class="t-label" style="color:var(--outline);margin-top:6px"><span class="ltr">${esc(formatFullDate(n.date))}</span></div>
+              </div>
+            `).join('') : `<div class="empty-state"><div class="t-title-md">لا توجد تنبيهات</div></div>`}
+          </main>
+        `;
+      }
+
+      function renderSettingsScreen() {
+        const presets = [
+          ['15 يومًا', 15, 'DAYS', 15],
+          ['شهر', 1, 'MONTHS', 30],
+          ['شهرين', 2, 'MONTHS', 60],
+          ['3 أشهر', 3, 'MONTHS', 90],
+          ['6 أشهر', 6, 'MONTHS', 180],
+          ['سنة', 1, 'YEARS', 365]
+        ];
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div style="display:flex;align-items:center;gap:6px">
+                <button class="icon-btn" onclick="app.back()">${I.back}</button>
+                <div class="t-title-lg">الإعدادات وتنبيهات الصلاحية</div>
+              </div>
+            </div>
+          </header>
+          <main class="screen-body no-fab">
+            <div class="card">
+              <div class="section-title">المظهر (الوضع النهاري والليلي)</div>
+              <div class="switch-row">
+                <div>
+                  <div class="t-body-md" style="font-weight:700">${db.prefs.darkMode ? 'الوضع الليلي مفعّل' : 'الوضع النهاري مفعّل'}</div>
+                  <div class="t-label" style="color:var(--on-surface-variant)">يُحفظ اختيارك تلقائيًا بعد إغلاق التطبيق</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" ${db.prefs.darkMode ? 'checked' : ''} onchange="app.setDark(this.checked)" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            ${renderFontSliderCard(false)}
+
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="app.scrollToAlerts()">${I.tune}<span>إعدادات التنبيهات</span></button>
+              <button class="btn btn-outlined" onclick="app.openNotifConfig()">${I.bellActive}<span>ضبط الإشعارات</span></button>
+            </div>
+
+            <div class="card" id="alertsSettingsAnchor">
+              <div class="section-title">تنبيهات انتهاء الصلاحية</div>
+              <div class="switch-row">
+                <div>
+                  <div class="t-body-md" style="font-weight:600">تفعيل مراقبة الصلاحية</div>
+                  <div class="t-label" style="color:var(--on-surface-variant)">فحص تلقائي وإرسال إشعارات دون تكرار</div>
+                </div>
+                <label class="switch"><input type="checkbox" ${db.settings.alertsEnabled ? 'checked' : ''} onchange="db.settings.alertsEnabled=this.checked; persist()" /><span class="switch-track"></span></label>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <div class="t-body-md" style="font-weight:600">التنبيه عند الانتهاء</div>
+                  <div class="t-label" style="color:var(--on-surface-variant)">إرسال إشعار فوري عند انتهاء صلاحية أي صنف</div>
+                </div>
+                <label class="switch"><input type="checkbox" ${db.settings.expiredAlertEnabled ? 'checked' : ''} onchange="db.settings.expiredAlertEnabled=this.checked; persist()" /><span class="switch-track"></span></label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">مدة التنبيه المبكر</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                ${presets.map(([lbl, v, u, d]) => `
+                  <button class="chip ${db.settings.earlyAlertValue === v && db.settings.earlyAlertUnit === u ? 'selected' : ''}" onclick="app.setSettingPreset(${v},'${u}',${d})">${lbl}</button>
+                `).join('')}
+              </div>
+              <div class="form-row-2" style="margin-top:10px">
+                <div class="field"><label>العدد المخصص</label><input id="setEarlyVal" type="number" class="input ltr" value="${db.settings.earlyAlertValue}" /></div>
+                <div class="field"><label>المعادل</label><div class="input" style="display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary)">${db.settings.earlyAlertDays} يوم</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">مستويات التنبيه (بالأيام)</div>
+              <div class="form-row-3">
+                <div class="field"><label>مهم</label><input id="setImp" type="number" class="input ltr" value="${db.settings.importantDays}" /></div>
+                <div class="field"><label>عاجل</label><input id="setUrg" type="number" class="input ltr" value="${db.settings.urgentDays}" /></div>
+                <div class="field"><label>شديد</label><input id="setCrit" type="number" class="input ltr" value="${db.settings.criticalDays}" /></div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="app.saveSettingsForm()">${I.save}<span>حفظ الإعدادات وإعادة الجدولة</span></button>
+            <button class="btn btn-outlined btn-block" onclick="app.runExpiryCheck()">${I.refresh}<span>فحص الصلاحية الآن</span></button>
+          </main>
+        `;
+      }
+
+      function renderDetailScreen() {
+        const p = getProduct(ui.detailId);
+        if (!p) {
+          return `<header class="app-header"><button class="icon-btn" onclick="app.back()">${I.back}</button></header><div class="empty-state">لم يتم العثور على الصنف.</div>`;
+        }
+        const sup = getSupplier(p.supplierId);
+        const ev = evaluateExpiry(p.expiryDate, db.settings);
+        const flag = flagForCountry(p.countryOfOrigin);
+
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div style="display:flex;align-items:center;gap:4px">
+                <button class="icon-btn" onclick="app.back()">${I.back}</button>
+                <div class="t-title-lg">تفاصيل الصنف</div>
+              </div>
+              <div class="header-actions">
+                <button class="icon-btn primary" onclick="app.openShare(${p.id})" title="مشاركة الصنف">${I.share}</button>
+                <button class="icon-btn" onclick="app.openEditProduct(${p.id})" title="تعديل الصنف">${I.edit}</button>
+                <button class="icon-btn danger" onclick="app.confirmDeleteProduct(${p.id})" title="حذف الصنف">${I.trash}</button>
+              </div>
+            </div>
+          </header>
+          <main class="screen-body no-fab">
+            <div class="detail-hero" onclick="app.openZoom('${esc(p.image)}', '${esc(p.nameAr || p.nameEn)}')">
+              ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.nameAr)}" /><div class="hero-zoom-pill">${I.zoom} اضغط للتكبير بجودة عالية</div>` : `<div style="color:var(--primary)">${I.pill}</div>`}
+            </div>
+
+            <div class="card">
+              <div class="t-title-lg">${esc(p.nameAr || p.nameEn)}</div>
+              ${p.nameEn && p.nameAr ? `<div class="t-body-md" style="color:var(--on-surface-variant);margin-top:2px"><span class="ltr">${esc(p.nameEn)}</span></div>` : ''}
+              <div style="margin-top:10px">${expiryBadgeHtml(ev, false)}</div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">المواصفات الدوائية والمخزون</div>
+              <div class="detail-row">${I.pill}<div><div class="lbl">تركيز العلاج والوحدة</div><div class="val ltr">${esc(p.strengthValue ? `${p.strengthValue} ${p.strengthUnit}` : 'غير محدد')}</div></div></div>
+              <div class="detail-row">${I.science}<div><div class="lbl">المادة العلمية</div><div class="val">${esc(p.ingredientAr || '—')} ${p.ingredientEn ? `— <span class="ltr">${esc(p.ingredientEn)}</span>` : ''}</div>
+                ${p.isCompound && p.compoundComponents ? `<div class="pill pill-tertiary" style="margin-top:5px">المكونات: <span class="ltr">${esc(p.compoundComponents.replace(/\|/g, ' + '))}</span></div>` : ''}
+              </div></div>
+              <div class="detail-row">${I.inventory}<div><div class="lbl">الكمية المتوفرة</div><div class="val ltr">${formatNum(p.quantity)}</div></div></div>
+              <div class="detail-row">${I.pill}<div><div class="lbl">الشكل العلاجي</div><div class="val">${esc(p.dosageFormAr || 'غير محدد')} ${p.dosageFormEn ? `— <span class="ltr">${esc(p.dosageFormEn)}</span>` : ''}</div></div></div>
+              <div class="detail-row">${I.globe}<div><div class="lbl">بلد المنشأ</div><div class="val">${p.countryOfOrigin ? `${flag} ${esc(p.countryOfOrigin)}` : 'غير محدد'}</div></div></div>
+              <div class="detail-row">${I.payments}<div><div class="lbl">السعر والعملة</div><div class="val" style="color:var(--primary)">${currencyFlag(p.currencyCode)} <span class="ltr">${formatNum(p.price)} ${esc(p.currencyCode)}</span></div></div></div>
+              <div class="detail-row">${I.calendar}<div><div class="lbl">تاريخ انتهاء الصلاحية</div><div class="val ltr">${esc(formatFullDate(p.expiryDate) || 'غير محدد')}</div></div></div>
+              <div class="detail-row">${I.receipt}<div><div class="lbl">تاريخ عرض السعر</div><div class="val ltr">${esc(formatFullDate(p.quotationDate) || 'غير محدد')}</div></div></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">بيانات المورد</div>
+              <div class="detail-row">${I.business}<div><div class="lbl">المورد</div><div class="val">${esc(sup.name)}</div></div></div>
+              ${sup.phone ? `<div class="detail-row">${I.phone}<div><div class="lbl">الهاتف</div><div class="val ltr">${esc(sup.phone)}</div></div></div>` : ''}
+              ${sup.address ? `<div class="detail-row">${I.pin}<div><div class="lbl">العنوان</div><div class="val">${esc(sup.address)}</div></div></div>` : ''}
+              <div style="display:flex;justify-content:flex-end;margin-top:6px">
+                <button class="btn btn-text" onclick="app.viewSupplierProducts(${p.supplierId})">عرض جميع أصناف هذا المورد</button>
+              </div>
+            </div>
+
+            ${p.notes ? `<div class="card"><div class="section-title">ملاحظات</div><div class="t-body-md">${esc(p.notes)}</div></div>` : ''}
+
+            <button class="btn btn-outlined btn-block" onclick="app.openShare(${p.id})">${I.share}<span>مشاركة الصنف (PDF / Excel / SMS)</span></button>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="app.openEditProduct(${p.id})">${I.edit}<span>تعديل الصنف</span></button>
+              <button class="btn btn-danger-outline" onclick="app.confirmDeleteProduct(${p.id})">${I.trash}<span>حذف الصنف</span></button>
+            </div>
+          </main>
+        `;
+      }
+
+      function renderIngredientSuggestions() {
+        const box = document.getElementById('ingSugBox');
+        if (!box) return;
+        const q = norm(ui.ingredientQuery);
+        if (!q) { box.innerHTML = ''; return; }
+        const matches = INGREDIENTS.map((ing, idx) => ({ ing, idx })).filter(({ ing }) =>
+          norm(ing.ar).includes(q) || norm(ing.en).includes(q) || (ing.aliases || []).some(a => norm(a).includes(q))
+        ).slice(0, 6);
+        if (!matches.length) { box.innerHTML = ''; return; }
+        box.innerHTML = `<div class="suggestions-box">${matches.map(({ ing, idx }) => `
+          <div class="suggestion-item" onclick="app.selectIngredient(${idx})">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <strong class="t-body-sm">${esc(ing.ar)} — <span class="ltr">${esc(ing.en)}</span></strong>
+              ${ing.compound ? `<span class="pill pill-tertiary">مركبة</span>` : ''}
+            </div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      function renderFormScreen() {
+        const d = ui.formDraft;
+        if (!d) return '';
+        const supName = d.supplierId ? getSupplier(d.supplierId).name : '';
+        const cur = CURRENCIES.find(c => c.code === d.currencyCode);
+        const flag = flagForCountry(d.countryOfOrigin);
+
+        return `
+          <header class="app-header">
+            <div class="header-row">
+              <div style="display:flex;align-items:center;gap:4px">
+                <button class="icon-btn" onclick="app.back()">${I.back}</button>
+                <div class="t-title-lg">${d.id ? 'تعديل الصنف' : 'إضافة صنف جديد'}</div>
+              </div>
+              <button class="btn btn-primary" style="height:38px" onclick="app.saveProduct()">${I.save} حفظ</button>
+            </div>
+          </header>
+          <main class="screen-body no-fab">
+            <div class="card">
+              <div class="section-title">1. صورة الصنف</div>
+              <div style="display:flex;gap:12px;align-items:center">
+                <div class="prod-thumb" style="width:92px;height:92px" onclick="${d.image ? `app.openZoom('${esc(d.image)}','معاينة الصورة')` : ''}">
+                  ${d.image ? `<img src="${esc(d.image)}" alt="" />` : I.pill}
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+                  <button class="btn btn-outlined btn-block" style="height:38px" onclick="app.pickCamera()">${I.camera}<span>التقاط بالكاميرا</span></button>
+                  <div class="btn-row">
+                    <button class="btn btn-outlined" style="height:38px;padding:0 8px" onclick="app.pickGallery()">${I.image}<span>المعرض</span></button>
+                    <button class="btn btn-outlined" style="height:38px;padding:0 8px" onclick="app.pickGallery()">${I.folder}<span>الملفات</span></button>
+                  </div>
+                  ${d.image ? `<button class="btn btn-text" style="color:var(--error);justify-content:flex-start" onclick="app.removeDraftImg()">${I.trash} حذف الصورة</button>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">2. اسم المورد *</div>
+              <button class="selector-btn" onclick="app.openModal('pickFormSupplier')">
+                <span class="${supName ? '' : 'placeholder'}">${esc(supName || 'اختر المورد أو أضف موردًا جديدًا...')}</span>
+                ${I.down}
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="section-title">3-4. اسم الصنف</div>
+              <div class="field"><label>3. اسم الصنف باللغة العربية *</label><input class="input" value="${esc(d.nameAr)}" oninput="app.updateDraft('nameAr',this.value)" placeholder="مثال: سيفترياكسون 1 جم" /></div>
+              <div class="field"><label>4. Product Name (English)</label><input class="input ltr" value="${esc(d.nameEn)}" oninput="app.updateDraft('nameEn',this.value)" placeholder="Ceftriaxone 1g" /></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">5-6. تركيز العلاج ووحدة القياس</div>
+              <div class="form-row-2">
+                <div class="field"><label>5. التركيز</label><input class="input ltr" type="number" step="any" value="${esc(d.strengthValue)}" oninput="app.updateDraft('strengthValue',this.value)" placeholder="500" /></div>
+                <div class="field"><label>6. الوحدة</label><button class="selector-btn" onclick="app.openModal('pickUnit')"><span class="ltr">${esc(d.strengthUnit)}</span>${I.down}</button></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">7-8. المادة العلمية (بحث ذكي فوري)</div>
+              <div class="field"><label>7. المادة العلمية بالعربية</label><input class="input" value="${esc(d.ingredientAr)}" oninput="app.updateDraft('ingredientAr',this.value)" placeholder="ابحث مثل: سفت، اوغمنتين..." /></div>
+              <div class="field"><label>8. Active Ingredient (English)</label><input class="input ltr" value="${esc(d.ingredientEn)}" oninput="app.updateDraft('ingredientEn',this.value)" placeholder="Search e.g. cef, amo..." /></div>
+              <div id="ingSugBox"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">9-11. الكمية والشكل العلاجي وبلد المنشأ</div>
+              <div class="field"><label>9. كمية الصنف (المخزون)</label><input class="input ltr" type="number" step="any" value="${esc(d.quantity)}" oninput="app.updateDraft('quantity',this.value)" placeholder="100" /></div>
+              <div class="field"><label>10. الشكل العلاجي</label><button class="selector-btn" onclick="app.openModal('pickDosage')"><span class="${d.dosageFormAr ? '' : 'placeholder'}">${esc(d.dosageFormAr ? `${d.dosageFormAr} — ${d.dosageFormEn}` : 'اختر الشكل العلاجي...')}</span>${I.down}</button></div>
+              <div class="field"><label>11. بلد المنشأ</label><button class="selector-btn" onclick="app.openModal('pickCountry')"><span class="${d.countryOfOrigin ? '' : 'placeholder'}">${esc(d.countryOfOrigin ? `${flag} ${d.countryOfOrigin}` : 'اختر بلد المنشأ أو أدخله يدويًا...')}</span>${I.down}</button></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">12-13. السعر والعملة</div>
+              <div class="form-row-2">
+                <div class="field"><label>12. سعر الصنف</label><input class="input ltr" type="number" step="any" value="${esc(d.price)}" oninput="app.updateDraft('price',this.value)" placeholder="1200" /></div>
+                <div class="field"><label>13. العملة</label><button class="selector-btn" onclick="app.openModal('pickCurrency')"><span>${cur ? cur.flag : ''} <span class="ltr">${esc(d.currencyCode)}</span></span>${I.down}</button></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">14-15. التواريخ</div>
+              <div class="field"><label>14. تاريخ انتهاء الصلاحية (اختياري)</label><input class="input ltr" type="date" value="${esc(d.expiryDate)}" onchange="app.updateDraft('expiryDate',this.value)" /></div>
+              <div class="field"><label>15. تاريخ عرض السعر (افتراضيًا اليوم)</label><input class="input ltr" type="date" value="${esc(d.quotationDate)}" onchange="app.updateDraft('quotationDate',this.value)" /></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">ملاحظات إضافية (اختياري)</div>
+              <textarea class="input" oninput="app.updateDraft('notes',this.value)" placeholder="رقم التشغيلة أو شروط الحفظ...">${esc(d.notes)}</textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" style="height:50px" onclick="app.saveProduct()">${I.save}<span>${d.id ? 'حفظ التعديلات' : 'حفظ الصنف'}</span></button>
+          </main>
+        `;
+      }
+
+      /* =========================================
+         8. MODALS, SHEETS & ZOOM VIEWER
+         ========================================= */
+      function buildPickerItems(m) {
+        const q = norm(m.query || '');
+        if (m.type === 'pickInvSupplier' || m.type === 'pickExpSupplier' || m.type === 'pickFormSupplier') {
+          const allowAll = m.type !== 'pickFormSupplier';
+          const list = db.suppliers.filter(s => !q || norm(s.name).includes(q));
+          return (allowAll ? `<div class="picker-item" onclick="app.selectPickerVal('ALL')"><span>جميع الموردين</span></div>` : '') +
+            list.map(s => `<div class="picker-item" onclick="app.selectPickerVal('${s.id}')"><div><div>${esc(s.name)}</div><div class="t-label" style="color:var(--on-surface-variant)">${esc(s.phone)}</div></div></div>`).join('');
+        }
+        if (m.type === 'pickUnit') {
+          return UNITS.filter(u => !q || norm(u).includes(q)).map(u => `<div class="picker-item" onclick="app.selectPickerVal('${esc(u)}')"><span class="ltr">${esc(u)}</span></div>`).join('');
+        }
+        if (m.type === 'pickCurrency') {
+          return CURRENCIES.filter(c => !q || norm(c.code + ' ' + c.ar).includes(q)).map(c => `<div class="picker-item" onclick="app.selectPickerVal('${c.code}')"><span>${c.flag} <span class="ltr">${c.code}</span> — ${esc(c.ar)}</span></div>`).join('');
+        }
+        if (m.type === 'pickDosage') {
+          return DOSAGE_FORMS.map((f, idx) => ({ f, idx })).filter(({ f }) => !q || norm(f.ar + ' ' + f.en).includes(q))
+            .map(({ f, idx }) => `<div class="picker-item" onclick="app.selectPickerVal('${idx}')"><span>${esc(f.ar)} — <span class="ltr">${esc(f.en)}</span></span></div>`).join('');
+        }
+        if (m.type === 'pickCountry') {
+          const matches = COUNTRIES.filter(c => !q || norm(c.ar + ' ' + c.en).includes(q));
+          const customRow = (m.query || '').trim() && !matches.some(c => norm(c.ar) === q)
+            ? `<div class="picker-item" onclick="app.selectPickerVal('${esc(m.query.trim())}')"><span style="color:var(--primary);font-weight:700">استخدام «${esc(m.query.trim())}» يدويًا</span></div>`
+            : '';
+          return customRow + matches.map(c => `<div class="picker-item" onclick="app.selectPickerVal('${esc(c.ar)}')"><span>${c.flag} ${esc(c.ar)}</span><span class="t-label ltr" style="color:var(--on-surface-variant)">${esc(c.en)}</span></div>`).join('');
+        }
+        return '';
+      }
+
+      function renderModalListOnly() {
+        const el = document.getElementById('modalPickerList');
+        if (el && ui.modal) el.innerHTML = buildPickerItems(ui.modal);
+      }
+
+      function renderModal() {
+        const m = ui.modal;
+        if (!m) return '';
+
+        if (m.type === 'share') {
+          const p = getProduct(m.productId);
+          if (!p) return '';
+          return `
+            <div class="overlay sheet" onclick="app.closeModal()">
+              <div class="bottom-sheet" onclick="event.stopPropagation()">
+                <div class="sheet-handle"></div>
+                <div class="t-title-lg">مشاركة بيانات الصنف</div>
+                <div class="t-body-sm" style="color:var(--primary);margin-top:-6px">${esc(p.nameAr || p.nameEn)}</div>
+                <button class="share-opt" onclick="app.sharePdf(${p.id})">
+                  <div class="share-icon" style="background:#FDECEB;color:#B3261E">${I.pdf}</div>
+                  <div style="flex:1"><div class="t-title-sm">مشاركة بصيغة PDF</div><div class="t-body-sm" style="color:var(--on-surface-variant)">تقرير صيدلاني أنيق ومنظم بالعربية RTL مع صورة الصنف</div></div>
+                </button>
+                <button class="share-opt" onclick="app.downloadExcel(${p.id})">
+                  <div class="share-icon" style="background:#E3F5EE;color:#0E7A56">${I.excel}</div>
+                  <div style="flex:1"><div class="t-title-sm">مشاركة بصيغة Excel</div><div class="t-body-sm" style="color:var(--on-surface-variant)">جدول منظم RTL بأعمدة منسقة وتنسيق احترافي جاهز للتحميل</div></div>
+                </button>
+                <button class="share-opt" onclick="app.shareSms(${p.id})">
+                  <div class="share-icon" style="background:#E3F0F6;color:#2B5B6C">${I.sms}</div>
+                  <div style="flex:1"><div class="t-title-sm">مشاركة عبر رسالة نصية SMS</div><div class="t-body-sm" style="color:var(--on-surface-variant)">إرسال جميع المعلومات الأساسية مع خيار إرسال الصورة بعدها</div></div>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'pdfPreview') {
+          const p = getProduct(m.productId);
+          if (!p) return '';
+          const sup = getSupplier(p.supplierId);
+          const ev = evaluateExpiry(p.expiryDate, db.settings);
+          const flag = flagForCountry(p.countryOfOrigin);
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" style="max-height:90%;padding:12px" onclick="event.stopPropagation()">
+                <div class="header-row" style="margin-bottom:8px">
+                  <div class="t-title-md">معاينة تقرير PDF</div>
+                  <button class="icon-btn" onclick="app.closeModal()">${I.close}</button>
+                </div>
+                <div style="overflow-y:auto;flex:1">
+                  <div class="pdf-paper" id="pdfPrintArea">
+                    <div class="pdf-header">
+                      <div>
+                        <div style="font-family:var(--font-display);font-size:17px;font-weight:800">نهبل فارما</div>
+                        <div style="font-size:11px;opacity:.92">تقرير بطاقة الصنف الدوائي</div>
+                      </div>
+                      <div class="pdf-badge-en"><strong>NAHBAL PHARMA</strong><br>${esc(formatFullDate(todayISO()))}</div>
+                    </div>
+                    <div class="pdf-hero">
+                      ${p.image ? `<img src="${esc(p.image)}" alt="" />` : ''}
+                      <div style="flex:1;min-width:0">
+                        <div style="font-family:var(--font-display);font-size:15px;font-weight:800">${esc(p.nameAr || p.nameEn)}</div>
+                        ${p.nameEn ? `<div style="font-size:11px;color:#4D5E59" class="ltr">${esc(p.nameEn)}</div>` : ''}
+                        <div style="color:#006B5E;font-weight:800;font-size:13px;margin:4px 0">السعر: <span class="ltr">${formatNum(p.price)} ${esc(p.currencyCode)}</span></div>
+                        ${expiryBadgeHtml(ev, false)}
+                      </div>
+                    </div>
+                    <div class="pdf-sec">المواصفات الدوائية والمخزون</div>
+                    <table class="pdf-table">
+                      <tr><td>اسم الصنف (عربي)</td><td>${esc(p.nameAr || '—')}</td></tr>
+                      <tr><td>اسم الصنف (إنجليزي)</td><td class="ltr">${esc(p.nameEn || '—')}</td></tr>
+                      <tr><td>المادة العلمية</td><td>${esc([p.ingredientAr, p.ingredientEn].filter(Boolean).join(' — ') || '—')}</td></tr>
+                      <tr><td>التركيز والوحدة</td><td class="ltr">${esc(p.strengthValue ? `${p.strengthValue} ${p.strengthUnit}` : 'غير محدد')}</td></tr>
+                      <tr><td>الشكل العلاجي</td><td>${esc([p.dosageFormAr, p.dosageFormEn].filter(Boolean).join(' — ') || 'غير محدد')}</td></tr>
+                      <tr><td>بلد المنشأ</td><td>${p.countryOfOrigin ? `${flag} ${esc(p.countryOfOrigin)}` : 'غير محدد'}</td></tr>
+                      <tr><td>الكمية المتوفرة</td><td class="ltr">${formatNum(p.quantity)}</td></tr>
+                      <tr><td>تاريخ انتهاء الصلاحية</td><td class="ltr">${esc(formatFullDate(p.expiryDate) || 'غير محدد')}</td></tr>
+                      <tr><td>تاريخ عرض السعر</td><td class="ltr">${esc(formatFullDate(p.quotationDate) || 'غير محدد')}</td></tr>
+                    </table>
+                    <div class="pdf-sec">بيانات المورد</div>
+                    <table class="pdf-table">
+                      <tr><td>اسم المورد</td><td>${esc(sup.name)}</td></tr>
+                      <tr><td>الهاتف</td><td class="ltr">${esc(sup.phone || '—')}</td></tr>
+                      <tr><td>العنوان</td><td>${esc(sup.address || '—')}</td></tr>
+                    </table>
+                    <div class="pdf-footer">تم إنشاء هذا التقرير تلقائيًا عبر تطبيق نهبل فارما • صفحة 1 من 1</div>
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-top:10px">
+                  <button class="btn btn-primary" onclick="app.printPdf()">${I.pdf}<span>حفظ / طباعة PDF</span></button>
+                  <button class="btn btn-outlined" onclick="app.closeModal()">إغلاق</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'smsPreview') {
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" onclick="event.stopPropagation()">
+                <div class="t-title-md" style="margin-bottom:8px">معاينة رسالة SMS</div>
+                <pre style="white-space:pre-wrap;font-family:var(--font-body);font-size:12.5px;background:var(--surface-variant);padding:12px;border-radius:12px;margin:0;max-height:260px;overflow-y:auto;line-height:1.6">${esc(m.body)}</pre>
+                <div class="btn-row" style="margin-top:12px">
+                  <button class="btn btn-primary" onclick="app.sendSmsNow(${m.productId})">${I.sms}<span>إرسال ونسخ النص</span></button>
+                  <button class="btn btn-outlined" onclick="app.closeModal()">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'smsImagePrompt') {
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" onclick="event.stopPropagation()">
+                <div class="t-title-md" style="color:var(--primary)">إرسال صورة الصنف</div>
+                <p class="t-body-md" style="color:var(--on-surface-variant)">تم تجهيز رسالة نصية تحتوي على بيانات الصنف. هل ترغب في إرسال صورة الصنف بشكل منفصل الآن؟</p>
+                <div class="btn-row">
+                  <button class="btn btn-primary" onclick="app.downloadProductImage(${m.productId})">${I.image}<span>إرسال الصورة</span></button>
+                  <button class="btn btn-outlined" onclick="app.closeModal()">لاحقًا</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'notifConfig') {
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" onclick="event.stopPropagation()">
+                <div class="t-title-md" style="color:var(--primary);margin-bottom:6px">ضبط إشعارات النظام</div>
+                <p class="t-body-sm" style="color:var(--on-surface-variant);margin:0 0 10px">في تطبيق الأندرويد الفعلي يفتح هذا الزر مباشرة صفحة إعدادات إشعارات التطبيق داخل نظام Android.</p>
+                <div class="switch-row"><span class="t-body-md">قناة تنبيهات الصلاحية</span><label class="switch"><input type="checkbox" checked /><span class="switch-track"></span></label></div>
+                <div class="switch-row"><span class="t-body-md">الصوت والاهتزاز</span><label class="switch"><input type="checkbox" checked /><span class="switch-track"></span></label></div>
+                <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="app.closeModal()">تم</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'deleteProduct') {
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" onclick="event.stopPropagation()">
+                <div class="t-title-md" style="color:var(--error)">تأكيد حذف الصنف</div>
+                <p class="t-body-md" style="color:var(--on-surface-variant)">هل أنت متأكد من حذف هذا الصنف وجميع تنبيهات الصلاحية المرتبطة به؟</p>
+                <div class="btn-row">
+                  <button class="btn btn-danger" onclick="app.doDeleteProduct(${m.productId})">تأكيد الحذف</button>
+                  <button class="btn btn-outlined" onclick="app.closeModal()">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'supplierEditor') {
+          const s = m.draft;
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" onclick="event.stopPropagation()">
+                <div class="t-title-md" style="margin-bottom:10px">${s.id ? 'تعديل بيانات المورد' : 'إضافة مورد جديد'}</div>
+                <div style="overflow-y:auto">
+                  <div class="field"><label>اسم المورد *</label><input id="supEdName" class="input" value="${esc(s.name)}" /></div>
+                  <div class="field"><label>رقم الهاتف</label><input id="supEdPhone" class="input ltr" value="${esc(s.phone)}" /></div>
+                  <div class="field"><label>البريد الإلكتروني</label><input id="supEdEmail" class="input ltr" value="${esc(s.email)}" /></div>
+                  <div class="field"><label>العنوان</label><input id="supEdAddr" class="input" value="${esc(s.address)}" /></div>
+                  <div class="field"><label>ملاحظات</label><input id="supEdNotes" class="input" value="${esc(s.notes)}" /></div>
+                </div>
+                <div class="btn-row" style="margin-top:10px">
+                  <button class="btn btn-primary" onclick="app.saveSupplier()">حفظ</button>
+                  <button class="btn btn-outlined" onclick="app.closeModal()">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'customCountry') {
+          return `
+            <div class="overlay" onclick="app.closeModal()">
+              <div class="dialog" onclick="event.stopPropagation()">
+                <div class="t-title-md" style="margin-bottom:8px">إدخال بلد المنشأ يدويًا</div>
+                <input id="customCountryInp" class="input" placeholder="مثال: البرازيل، سلوفينيا..." />
+                <div class="btn-row" style="margin-top:12px">
+                  <button class="btn btn-primary" onclick="app.saveCustomCountry()">اعتماد</button>
+                  <button class="btn btn-outlined" onclick="app.closeModal()">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Generic searchable picker
+        const titles = {
+          pickInvSupplier: 'تصفية حسب المورد',
+          pickExpSupplier: 'تصفية حسب المورد',
+          pickFormSupplier: 'اختيار المورد',
+          pickUnit: 'وحدة قياس التركيز',
+          pickCurrency: 'اختيار العملة',
+          pickDosage: 'الشكل العلاجي',
+          pickCountry: 'اختيار بلد المنشأ'
+        };
+        return `
+          <div class="overlay" onclick="app.closeModal()">
+            <div class="dialog" onclick="event.stopPropagation()">
+              <div class="header-row" style="margin-bottom:8px">
+                <div class="t-title-md">${titles[m.type] || 'اختيار'}</div>
+                <button class="icon-btn" onclick="app.closeModal()">${I.close}</button>
+              </div>
+              <input class="input" placeholder="ابحث..." value="${esc(m.query || '')}" oninput="app.modalQuery(this.value)" />
+              ${m.type === 'pickFormSupplier' ? `<button class="btn btn-outlined btn-block" style="margin-top:8px;height:38px" onclick="app.openSupplierEditor(0, true)">${I.plus} إضافة مورد جديد</button>` : ''}
+              ${m.type === 'pickCountry' ? `<button class="btn btn-outlined btn-block" style="margin-top:8px;height:38px" onclick="app.openModal('customCountry')">${I.plus} إدخال بلد المنشأ يدويًا</button>` : ''}
+              <div class="picker-list" id="modalPickerList">${buildPickerItems(m)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderZoomViewer() {
+        const z = ui.zoom;
+        if (!z) return '';
+        return `
+          <div class="zoom-overlay">
+            <div class="zoom-top">
+              <div class="zoom-title">${esc(z.title)}</div>
+              <button class="zoom-ctrl-btn" onclick="app.closeZoom()" title="إغلاق">${I.close}</button>
+            </div>
+            <div class="zoom-stage" id="zoomStage">
+              <img id="zoomImg" src="${esc(z.src)}" alt="${esc(z.title)}" style="transform: translate(${z.tx}px, ${z.ty}px) scale(${z.scale})" />
+            </div>
+            <div class="zoom-bottom">
+              <button class="zoom-ctrl-btn" onclick="app.zoomStep(-0.5)">−</button>
+              <div class="zoom-pill" id="zoomPct">${Math.round(z.scale * 100)}% • اسحب للتحريك</div>
+              <button class="zoom-ctrl-btn" onclick="app.zoomStep(0.5)">+</button>
+              <button class="zoom-ctrl-btn primary" onclick="app.zoomReset()" title="إعادة الضبط">${I.reset}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateZoomTransform() {
+        const z = ui.zoom;
+        const img = document.getElementById('zoomImg');
+        const pct = document.getElementById('zoomPct');
+        if (!z || !img) return;
+        img.style.transform = `translate(${z.tx}px, ${z.ty}px) scale(${z.scale})`;
+        if (pct) pct.textContent = `${Math.round(z.scale * 100)}% • اسحب للتحريك`;
+      }
+
+      function bindZoomGestures() {
+        const stage = document.getElementById('zoomStage');
+        if (!stage || !ui.zoom) return;
+        let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0, pinchDist = 0, pinchScale = 1;
+
+        stage.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          app.zoomStep(e.deltaY < 0 ? 0.25 : -0.25);
+        }, { passive: false });
+
+        stage.addEventListener('dblclick', () => {
+          if (!ui.zoom) return;
+          ui.zoom.scale = ui.zoom.scale > 1.5 ? 1 : 2.5;
+          if (ui.zoom.scale === 1) { ui.zoom.tx = 0; ui.zoom.ty = 0; }
+          updateZoomTransform();
+        });
+
+        stage.addEventListener('pointerdown', (e) => {
+          if (ui.zoom.scale <= 1.05) return;
+          dragging = true; sx = e.clientX; sy = e.clientY; stx = ui.zoom.tx; sty = ui.zoom.ty;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging || !ui.zoom) return;
+          const lim = (ui.zoom.scale - 1) * 180;
+          ui.zoom.tx = Math.max(-lim, Math.min(lim, stx + (e.clientX - sx)));
+          ui.zoom.ty = Math.max(-lim, Math.min(lim, sty + (e.clientY - sy)));
+          updateZoomTransform();
+        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+
+        stage.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            dragging = false;
+            pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            pinchScale = ui.zoom.scale;
+          }
+        }, { passive: true });
+        stage.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2 && pinchDist > 0 && ui.zoom) {
+            e.preventDefault();
+            const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            ui.zoom.scale = Math.min(5, Math.max(1, pinchScale * (d / pinchDist)));
+            if (ui.zoom.scale <= 1.01) { ui.zoom.tx = 0; ui.zoom.ty = 0; }
+            updateZoomTransform();
+          }
+        }, { passive: false });
+      }
+
+      function renderBottomNav() {
+        const topRoutes = ['inventory', 'suppliers', 'expiry', 'notifications'];
+        if (!topRoutes.includes(ui.route)) return '';
+        const items = [
+          ['inventory', 'الأصناف', I.inventory],
+          ['suppliers', 'الموردين', I.business],
+          ['expiry', 'الصلاحية', I.expiry],
+          ['notifications', 'التنبيهات', I.bell]
+        ];
+        return `
+          <nav class="bottom-nav">
+            ${items.map(([r, lbl, ic]) => `
+              <button class="nav-item ${ui.route === r ? 'active' : ''}" onclick="app.nav('${r}')">
+                <span class="nav-pill">${ic}${r === 'notifications' && unreadCount() > 0 ? `<span class="nav-badge">${unreadCount()}</span>` : ''}</span>
+                <span>${lbl}</span>
+              </button>
+            `).join('')}
+          </nav>
+        `;
+      }
+
+      function render() {
+        applyThemeAndFont();
+        let html = '';
+        if (ui.route === 'inventory') html = renderInventoryScreen();
+        else if (ui.route === 'suppliers') html = renderSuppliersScreen();
+        else if (ui.route === 'expiry') html = renderExpiryScreen();
+        else if (ui.route === 'notifications') html = renderNotificationsScreen();
+        else if (ui.route === 'settings') html = renderSettingsScreen();
+        else if (ui.route === 'detail') html = renderDetailScreen();
+        else if (ui.route === 'form') html = renderFormScreen();
+
+        html += renderBottomNav();
+        html += renderModal();
+        html += renderZoomViewer();
+        if (ui.toast) {
+          html += `<div class="snackbar ${ui.toast.isError ? 'error' : ''}">${esc(ui.toast.msg)}</div>`;
+        }
+
+        document.getElementById('appRoot').innerHTML = html;
+        if (ui.route === 'form' && ui.ingredientQuery) renderIngredientSuggestions();
+        if (ui.zoom) bindZoomGestures();
+      }
+
+      // Live status bar clock
+      function updateClock() {
+        const d = new Date();
+        document.getElementById('clockTxt').textContent =
+          String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>
