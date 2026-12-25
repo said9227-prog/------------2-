@@ -41,17 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           yes | sdkmanager --licenses >/dev/null || true
-          AVAILABLE_SDKS="$(sdkmanager --list --channel=3)"
-          if printf '%s\\n' "$AVAILABLE_SDKS" | grep -Fq 'platforms;android-37.0'; then
-            COMPILE_SDK="platforms;android-37.0"
-          elif printf '%s\\n' "$AVAILABLE_SDKS" | grep -Fq 'platforms;android-37'; then
-            COMPILE_SDK="platforms;android-37"
-          else
-            echo "Android API 37 platform is not available in the configured SDK repositories."
-            printf '%s\\n' "$AVAILABLE_SDKS" | grep -E 'platforms;android-3[67]' || true
-            exit 1
-          fi
-          sdkmanager --install --channel=3 "platform-tools" "$COMPILE_SDK"
+          sdkmanager --install --channel=3 "platform-tools" "platforms;android-37.0"
           sdkmanager --list_installed | grep -E 'platforms;android-37|platform-tools'
 
       - name: Set up Gradle
