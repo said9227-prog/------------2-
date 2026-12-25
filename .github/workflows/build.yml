@@ -1,31 +1,29 @@
-name: Android Build
+name: Android CI - NAHBAL PHARMA
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
   pull_request:
-    branches:
-      - main
-      - master
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: android-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Build & Test
+    name: Build, test and package APK
     runs-on: ubuntu-latest
-
+    timeout-minutes: 45
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -36,57 +34,62 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses & install API 37 platform
+      - name: Accept SDK licenses and install compile SDK
         shell: bash
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-37" || sdkmanager "platform-tools" "platforms;android-37.0" || true
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-37"
+          sdkmanager --list_installed | grep -E 'platforms;android-37|platform-tools'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
-
-      - name: Decode debug keystore
+      - name: Validate Gradle wrapper
         shell: bash
         run: |
-          if [ ! -f debug.keystore ]; then
-            if [ -f debug.keystore.base64 ]; then
-              tr -d '\r\n' < debug.keystore.base64 | base64 --decode > debug.keystore
-            else
-              echo "Error: Neither debug.keystore nor debug.keystore.base64 found." >&2
-              exit 1
-            fi
+          set -euo pipefail
+          test -s gradlew
+          test -s gradle/wrapper/gradle-wrapper.jar
+          chmod +x gradlew
+          ./gradlew --version
+
+      - name: Prepare debug signing key
+        shell: bash
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${DEBUG_KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > debug.keystore
+            keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey >/dev/null
+            echo "Using configured debug keystore."
+          else
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -dname "CN=Android Debug,O=Android,C=US" \
+              -keyalg RSA -keysize 2048 -validity 10000
+            echo "::warning::No DEBUG_KEYSTORE_BASE64 secret; generated a temporary debug key."
           fi
 
-      - name: Run unit & Robolectric tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
-
-      - name: Upload unit test report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: unit-test-report
-          path: app/build/reports/tests/testDebugUnitTest/
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Run Android Lint
-        continue-on-error: true
-        run: ./gradlew :app:lintDebug --stacktrace
-
-      - name: Upload lint report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lint-report
-          path: app/build/reports/lint-results-debug.html
-          if-no-files-found: ignore
-          retention-days: 14
-
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build-logs/assemble-debug.log
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          sha256sum "$APK" | tee build-logs/apk-sha256.txt
+          ls -lh "$APK"
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
@@ -94,9 +97,21 @@ jobs:
           name: nahbal-pharma-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
 
-      - name: Check release signing secrets
+      - name: Run unit tests
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace 2>&1 | tee build-logs/unit-tests.log
+
+      - name: Run Android Lint
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :app:lintDebug --no-daemon --stacktrace 2>&1 | tee build-logs/lint.log
+
+      - name: Check release signing configuration
         id: release_signing
         shell: bash
         env:
@@ -104,29 +119,26 @@ jobs:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+          set -euo pipefail
+          if [ -n "${RELEASE_KEYSTORE_BASE64:-}" ] && [ -n "${STORE_PASSWORD:-}" ] && [ -n "${KEY_PASSWORD:-}" ]; then
+            printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > "$RUNNER_TEMP/my-upload-key.jks"
+            keytool -list -keystore "$RUNNER_TEMP/my-upload-key.jks" -storepass "$STORE_PASSWORD" -alias upload >/dev/null
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Release signing secrets not configured; skipping signed Release APK build."
+            echo "Release signing secrets are incomplete; signed Release APK is skipped."
           fi
 
       - name: Build signed Release APK
         if: steps.release_signing.outputs.enabled == 'true'
         shell: bash
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PATH: ${{ runner.temp }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          KEYSTORE_PATH: ${{ runner.temp }}/my-upload-key.jks
         run: |
-          printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > "$KEYSTORE_PATH"
-          ./gradlew :app:assembleRelease --stacktrace
-
-      - name: Clean up release keystore
-        if: always() && steps.release_signing.outputs.enabled == 'true'
-        shell: bash
-        run: rm -f "$RUNNER_TEMP/my-upload-key.jks"
+          set -o pipefail
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee build-logs/assemble-release.log
 
       - name: Upload Release APK
         if: steps.release_signing.outputs.enabled == 'true'
@@ -136,3 +148,19 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nahbal-pharma-build-logs
+          path: |
+            build-logs/
+            app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Clean temporary signing material
+        if: always()
+        shell: bash
+        run: rm -f debug.keystore "$RUNNER_TEMP/my-upload-key.jks"
